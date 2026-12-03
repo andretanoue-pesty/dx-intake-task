@@ -13,7 +13,7 @@ You describe a website request in plain language. The assistant:
 5. Creates the task only after you confirm.
 6. Reads the task back and reports what it set and what it left empty.
 
-It does not set Estimated Effort, Sprint or due dates unless you give those values.
+It does not set Estimated time, Sprint or due dates unless you give those values.
 
 ## Before you start
 
@@ -111,7 +111,7 @@ After it creates or updates tasks, the assistant reports, in order:
 
 1. The task links and the template used, with one sentence on why.
 2. The fields it set.
-3. The fields it left empty on purpose (Estimated Effort, Sprint, due date) and why.
+3. The fields it left empty on purpose (Estimated time, Sprint, due date) and why.
 4. Anything it assumed, such as a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
 5. Dependencies it set, or couldn't set.
 6. A reminder that the creator follows up until the assignee confirms the receiving owner.

@@ -43,7 +43,7 @@ Simple Request and Delivery Workstream are formats. They do not replace Task Typ
 Run once per session, before creating or changing anything. Follow `live_lookup` in [config.json](references/config.json).
 
 1. Read the DX project (`project.gid`) with its custom field settings and enum options, including the section list.
-2. For each field in `custom_fields`, find it by its exact `name` (Team, Task Type, Client, Priority, Estimated Effort, Sprint). For each option, find it by its exact name. Use the live GIDs for every write.
+2. For each field in `custom_fields`, find it by its exact `name` (Team, Task Type, Client, Priority, Estimated time, Sprint). For each option, find it by its exact name. Use the live GIDs for every write.
 3. Find the Backlog section by exact name. Do not use the TEMPLATES section.
 4. If a field or option name is missing, stop and tell the user. Do not guess a GID.
 5. If a live GID differs from config.json, use the live value and tell the user config.json needs updating.
@@ -69,7 +69,7 @@ Create the task (or parent, then stages) with the capabilities in [asana-capabil
 - Assignee and section from `assignee` and `project.backlog_section_gid` in config.json.
 - Project `project.gid`.
 - Client, Team, Task Type and Priority with option GIDs.
-- No Estimated Effort, Sprint or due date unless the user gave the value.
+- No Estimated time, Sprint or due date unless the user gave the value.
 
 Create in small batches and check for duplicates after each batch.
 
@@ -79,7 +79,7 @@ Read each task back and compare it with what you intended. Fix any mismatch befo
 
 1. Task links and the template used, with one sentence on why.
 2. Fields you set.
-3. Fields you left empty on purpose (Estimated Effort, Sprint, due date) and why.
+3. Fields you left empty on purpose (Estimated time, Sprint, due date) and why.
 4. Anything you assumed (a proposed Priority, a guessed Team, a missing prefix), so the user can correct it.
 5. Dependencies you set, or could not set.
 6. A reminder that the creator follows up until the assignee confirms the receiving owner.
@@ -90,7 +90,7 @@ Read each task back and compare it with what you intended. Fix any mismatch befo
 - Do not create a duplicate. Search first.
 - Do not create tasks in any other project, and do not add new tasks to other team backlogs. Existing tasks keep their current projects.
 - Do not edit, complete or assign the source template tasks.
-- Do not set Estimated Effort, Sprint or the due date unless the user gave the value.
+- Do not set Estimated time, Sprint or the due date unless the user gave the value.
 - Do not put Dev corrections under a QA task.
 - Do not leave bracket placeholders in a created task. Ask for the missing detail first.
 - Do not write em dashes, en dashes, emojis or filler into task text.

@@ -1,6 +1,6 @@
 {
   "_about": "DX Operations Asana IDs and routing data. The skill looks up custom field and option IDs live, by name, at the start of each session (see live_lookup). The GIDs below are a fallback and a reference for the maintainer. To point the skill at another Asana project, copy this file and replace the values, keeping the same keys.",
-  "verified": "2026-11-04",
+  "verified": "2026-12-03",
   "project": {
     "name": "DX Operations - Website Maintenance & Improvements",
     "gid": "1219828023221466",
@@ -62,46 +62,29 @@
         "Low": "1213352158608622"
       }
     },
-    "estimated_effort": {
-      "name": "Estimated Effort",
-      "gid": "1212901663561815",
-      "status": "Shared field, confirmed 2026-11-04. Replaced the DX-only Estimated Effort field and the planned native Estimated time field.",
-      "rule": "Leave empty unless the requester gives an estimate. Map a stated estimate to the nearest range or minute option. Never invent hours or convert ranges into hours.",
-      "options": {
-        "Up to 1h": "1219889995728429",
-        "Over 1–2h": "1219889995728430",
-        "Over 2–4h": "1219889995728431",
-        "Over 4–8h": "1219889995728432",
-        "Over 8h": "1219889995728433",
-        "10 min": "1220046420980072",
-        "15 min": "1220046420980073",
-        "20 min": "1220046420980074",
-        "25 min": "1220046420980075",
-        "30 min": "1220046420980076",
-        "35 min": "1220046420980077",
-        "40 min": "1220046420980078",
-        "45 min": "1220046420980079"
-      },
-      "legacy_disabled_do_not_use": [
-        "Small (<4 hours)",
-        "Medium (4-16 hours)",
-        "Large (16+ hours)",
-        "Requires Scoping",
-        "Default"
-      ]
-    },
     "sprint": {
       "name": "Sprint",
       "gid": "1213021108622901",
-      "status": "Shared field, confirmed 2026-11-04. Replaced the DX Sprint field and the text Sprint field.",
+      "status": "Shared field, confirmed 2026-12-03. Options through Sprint 34 2026 are listed; check the live list for later sprints.",
       "rule": "Leave empty at intake. Set only when the requester names a sprint that exists in this field.",
       "options": {
         "Sprint 28 2026": "1219652702032245",
         "Sprint 29 2026": "1219981015952706",
         "Sprint 30 2026": "1220102760294807",
         "No Sprint": "1216964030752220",
-        "Unassigned": "1213041070397281"
+        "Unassigned": "1213041070397281",
+        "Sprint 31 2026": "1220491596054754",
+        "Sprint 32 2026": "1220785940813860",
+        "Sprint 33 2026": "1220898707831176",
+        "Sprint 34 2026": "1221013236322228"
       }
+    },
+    "estimated_time": {
+      "name": "Estimated time",
+      "gid": "1207485061591547",
+      "type": "number",
+      "status": "Confirmed 2026-12-03. Replaced the Estimated Effort enum. The templates use this field.",
+      "rule": "Fill only when the requester gives an estimate in hours and minutes. Never convert effort ranges into hours. The unit (hours or minutes) must be confirmed by the DX owner before the first write; until then, do not write this field."
     }
   },
   "clients": [
@@ -216,6 +199,11 @@
       "gid": "1213128780071588"
     },
     {
+      "name": "Natura Pest Control",
+      "prefix": null,
+      "gid": "1221065252170167"
+    },
+    {
       "name": "Neighborly Pest Management",
       "prefix": null,
       "gid": "1214293236979268"
@@ -308,7 +296,7 @@
     }
   ],
   "client_rules": {
-    "prefix_null": "The team has not given a prefix. Ask the user before naming the task.",
+    "prefix_null": "The team has not given a prefix (Natura Pest Control has none yet). Ask the user before naming the task.",
     "shared_prefixes": "Kodiak is [K] and Keystone is [KS]. Magic City is [MC] and California Mobility is [CM]. Match by prefix or name; if unclear, ask.",
     "multi_client": "For work across several clients use All / Multi Clients and the title prefix [Multi-Client]. Never guess."
   },

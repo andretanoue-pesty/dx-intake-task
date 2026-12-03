@@ -42,7 +42,7 @@ Each executor estimates their own stage. Never put the sum of the stages on the 
 
 ## Stages
 
-Default: create the parent and every stage in the template, including both client feedback rounds under Design, with the template's dependencies. Do not drop a stage on your own judgment. If a stage looks unnecessary, say so in the draft and let the user decide. If the user drops one, reconnect around it: each task that waited on the dropped stage now waits on whatever that stage waited on.
+Create the stages the request needs, with the template's dependencies. The template says to keep only the needed stages and reconnect the rest. Show the full stage list in the draft, mark each stage you leave out with its reason, and let the user confirm. If a stage is dropped, reconnect around it: each task that waited on the dropped stage now waits on whatever that stage waited on. Account Management owns client follow-up and required client approval. Confirm the final delivery owner and date separately from each stage's owner and date.
 
 Read the live template before creating. The stage list in config.json is a dated copy.
 
