@@ -200,7 +200,7 @@
     },
     {
       "name": "Natura Pest Control",
-      "prefix": null,
+      "prefix": "[NAT]",
       "gid": "1221065252170167"
     },
     {
@@ -285,9 +285,8 @@
     },
     {
       "name": "Wayne’s Pest Control",
-      "prefix": "[W]",
-      "gid": "1213128780071581",
-      "note": "Live name uses a curly apostrophe. Current DX tasks use [WA], not [W]. Confirm the prefix with the owner before using it."
+      "prefix": "[WA]",
+      "gid": "1213128780071581"
     },
     {
       "name": "All / Multi Clients",
@@ -296,7 +295,7 @@
     }
   ],
   "client_rules": {
-    "prefix_null": "The team has not given a prefix (Natura Pest Control has none yet). Ask the user before naming the task.",
+    "prefix_null": "The team has not given a prefix. Ask the user before naming the task.",
     "shared_prefixes": "Kodiak is [K] and Keystone is [KS]. Magic City is [MC] and California Mobility is [CM]. Match by prefix or name; if unclear, ask.",
     "multi_client": "For work across several clients use All / Multi Clients and the title prefix [Multi-Client]. Never guess."
   },
