@@ -17,7 +17,7 @@ Examples: `[EF] Replace the homepage hero image`, `[RP] Fix the Directions map o
 | Incident | Incident | The executing team | Add the "Bug or incident" lines and the "Incident only" line. P1 is Critical. Policy: `incident_policy_url` in config.json |
 | Recurring QA | Routine Maintenance | QA | Add the "Recurring QA only" lines. A person must set the recurrence on the real task, because the connector cannot |
 
-An incident task does not start the response by itself. Tell the user to alert the assignee directly as well.
+Incidents start the response under the incident policy without waiting for a full brief or sprint. The task does not page anyone by itself, so also tell the user to alert the assignee directly.
 
 ## Description
 
