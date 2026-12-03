@@ -19,8 +19,8 @@ It does not set Estimated time, Sprint or due dates unless you give those values
 
 You need:
 
-- An AI assistant that supports agent skills and can load a skill folder (for example Codex, or Claude with skills enabled).
-- Asana tools connected to that assistant, with access to the DX Operations project (Website Maintenance & Improvements).
+- An AI assistant. The skill works best in one that loads skill folders (for example Claude or Codex), and Option C below covers the others.
+- Asana access with rights to the DX Operations project (Website Maintenance & Improvements), through an Asana connector or the Asana API. Without Asana access, the assistant still writes the full draft, and you create the task by hand.
 - Access to this GitHub repository (`andretanoue-pesty/dx-intake-task`).
 
 ## Install
@@ -50,6 +50,20 @@ Use $skill-installer to install skills/dx-asana-intake from andretanoue-pesty/dx
 ```
 
 Codex may ask you to sign in to GitHub the first time. Sign in with your own GitHub account, which needs access to this repository.
+
+### Option C: AI tools that don't load skill folders
+
+Some assistants can't install a skill, but they can read files you give them, for example in a project, a custom assistant, or a chat with attachments.
+
+1. Unzip `dx-asana-intake.zip`.
+2. Add `SKILL.md` and every file in the `references` folder to the assistant's knowledge or files.
+3. Paste this as its instructions, or at the start of the chat:
+
+   ```text
+   Follow SKILL.md for every DX Operations Asana request. Read the files it links to in the references folder before acting.
+   ```
+
+If that assistant has no Asana connection, it works in draft-only mode: it gives you the finished draft and field values, and you create the task in Asana yourself.
 
 ## Confirm your Asana setup
 

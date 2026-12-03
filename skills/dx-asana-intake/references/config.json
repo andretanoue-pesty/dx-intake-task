@@ -1,6 +1,7 @@
 {
   "_about": "DX Operations Asana IDs and routing data. The skill looks up custom field and option IDs live, by name, at the start of each session (see live_lookup). The GIDs below are a fallback and a reference for the maintainer. To point the skill at another Asana project, copy this file and replace the values, keeping the same keys.",
   "verified": "2026-12-03",
+  "workspace_gid": "1111178867240151",
   "project": {
     "name": "DX Operations - Website Maintenance & Improvements",
     "gid": "1219828023221466",

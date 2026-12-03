@@ -5,13 +5,13 @@ description: Create or update DX Operations tasks in Asana for website work. Rou
 
 # DX Asana intake
 
-Create or update one task (or one parent with its stages) in the DX Operations project in Asana. Works with any AI assistant that has Asana tools, through capability names rather than one vendor's tool names.
+Create or update one task (or one parent with its stages) in the DX Operations project in Asana. Works with any AI assistant: it uses capability names rather than one vendor's tool names, supports an Asana connector or the Asana REST API, and falls back to a draft for manual entry when the assistant has no Asana access.
 
 ## Before you start
 
 1. Read [config.json](references/config.json). It holds every project, section, assignee, custom field, option, client and template ID. Never guess an ID.
 2. Read [field rules](references/field-rules.md). It applies to every task.
-3. Read [Asana capabilities](references/asana-capabilities.md) to map the capability names below to the tools this assistant has.
+3. Read [Asana capabilities](references/asana-capabilities.md). Use an Asana connector if you have one, otherwise the Asana REST API with the person's own access. If you have neither, work in draft-only mode as that file describes, and never claim a task was created.
 4. Load only the template reference you need (step 1 below).
 
 ## Step 1: choose the template
