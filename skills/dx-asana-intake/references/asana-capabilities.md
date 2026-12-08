@@ -77,11 +77,10 @@ REST API (`POST /tasks`):
 
 ## Estimate request comment
 
-Post this on each new task that someone will execute (SKILL.md step 7). Send it as rich text (`html_text`), because only the mention markup tags and notifies the person. Replace `{executor_gid}` with the executor's user GID and `{assignee_name}` with the assignee's first name from config.json.
+Post this on every new task that someone will execute, right after creating it (SKILL.md step 6). Send it as rich text (`html_text`), because only the mention markup tags and notifies the person. Replace `{assignee_gid}` with the user GID of the task's assignee. Use the text exactly as written.
 
 ```xml
-<body><a data-asana-gid="{executor_gid}"/> please set the <strong>Estimated time</strong> field on this task before work starts.
-<ul><li>Include execution, your own checks and expected feedback within the agreed scope.</li><li>Note any review rounds you assumed.</li><li>If the work may run over the estimate or affect a committed date, flag it to {assignee_name} early.</li></ul></body>
+<body><a data-asana-gid="{assignee_gid}"/>, please review this task and fill in the <strong>Estimated time</strong> field with your estimate, including implementation, your own checks and expected feedback within scope. Let us know if any part of the scope needs clarification. Thanks!</body>
 ```
 
 Read the comment back. If it shows raw tags, or the name as plain text instead of a tag, the route stored it as literal text and nobody was notified. Do not post it again. Tell the user so they can tag the person by hand.

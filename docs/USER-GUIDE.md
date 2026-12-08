@@ -9,13 +9,14 @@ You describe a website request in plain language. The assistant:
 1. Picks the right template: Simple Request, Delivery Workstream, or release QA task.
 2. Checks Asana for an existing task, so nothing gets duplicated.
 3. Asks for anything missing, in one message.
-4. Shows you a draft: title, template, fields and description. For a change to an existing task, it shows each value before and after. For a comment, it shows the full text.
+4. Shows you a draft: title, template, assignee, fields and description. The description is the live Asana template with only its placeholders filled in, so every heading and bold label matches the template. For a change to an existing task, it shows each value before and after. For a comment, it shows the full text.
 5. Writes to Asana only after you approve that exact draft. If you change the draft, it shows it again.
-6. Reads the task back and reports what it set and what it left empty.
+6. Posts a comment on each new task that tags the assignee and asks them to fill in Estimated time.
+7. Reads the task and comment back and reports what it set and what it left empty.
 
-It never sets Estimated time. After creating a task, it posts a comment that tags the person who will do the work and asks them to set it. It does not set Sprint or due dates unless you give those values.
+Each task is assigned to the person who will do the work, so name them in your request (for example "assign to Bruno"). If you don't, it falls back to André and says so in the report. It never sets Estimated time: the assignee does, after the comment tags them. It does not set Sprint or due dates unless you give those values.
 
-This skill covers only the **DX Operations** board. It works alongside the general Pesty Asana tasks skill, which handles tasks in each client's own project. If your request doesn't name a board, the assistant asks which one you mean.
+This skill covers only the **DX Operations** board. It works alongside the general Pesty Asana tasks skill, which handles tasks in each client's own project. If your request doesn't name a board, the assistant asks which one you mean. If you have both skills installed, start DX requests with "Use the DX Asana intake skill" so the assistant doesn't mix in the other skill's fields or sections.
 
 If you share a Slack thread, an email or notes without asking for a task, it lists what could become a task and lets you choose. It doesn't draft anything until you do.
 
@@ -128,18 +129,18 @@ A yes means Delivery Workstream.
 After it creates or updates tasks, the assistant reports, in order:
 
 1. The task links and the template used, with one sentence on why.
-2. The fields it set.
-3. The fields it left empty on purpose (Estimated time, Sprint, due date) and why, and who it asked for the estimate.
-4. Anything it assumed, such as a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
-5. Dependencies it set, or couldn't set.
-6. A reminder that the creator follows up until the assignee confirms the receiving owner.
+2. The assignee and the fields it set.
+3. The estimate comment: who it tagged, with a link, or why it couldn't post it.
+4. The fields it left empty on purpose (Estimated time, Sprint, due date) and why.
+5. Anything it assumed, such as a fallback assignee, a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
+6. Dependencies it set, or couldn't set.
 
 ## Tips
 
 - Give the client name or prefix. If the client has no prefix in the list, the assistant asks you before naming the task.
 - For work across several clients, say so. The assistant uses the All / Multi Clients option and the `[Multi-Client]` prefix.
 - Give Priority if you know it. Otherwise the assistant proposes one and marks it in the report.
-- Give estimates only in hours and minutes if you have them. The assistant never converts effort ranges into hours.
+- Name who will do the work. They become the assignee and get the estimate comment.
 - Paste the Gmail thread ID or the client's original email when you have it. The assistant keeps the thread ID in the task.
 - If an incident is active, alert the assignee directly as well. Creating the task doesn't start the response.
 

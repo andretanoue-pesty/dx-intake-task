@@ -15,7 +15,8 @@
   },
   "assignee": {
     "name": "Andre Tanoue",
-    "gid": "1213804605282484"
+    "gid": "1213804605282484",
+    "rule": "Fallback only. Assign each task to the person who will do the work; use this person when nobody is named or the name cannot be matched, and say so in the report."
   },
   "source_templates": {
     "simple_request": "1219827792979263",

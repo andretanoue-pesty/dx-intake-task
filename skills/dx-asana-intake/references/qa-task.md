@@ -14,7 +14,7 @@ Do not use it for a recurring health check. That is a Simple Request, recurring 
 
 ## Fields
 
-Client and Task Type are the same as the parent. Team is QA. Priority matches the parent unless the user says otherwise. Assignee and section as in field-rules.md. Name the proposed validator in the description. The assignee confirms the validator and agrees the QA date before handoff, and the validator then takes over the task. Leave Estimated time, Sprint and the due date empty. The validator sets Estimated time after the estimate request comment tags them (SKILL.md step 7).
+Client and Task Type are the same as the parent. Team is QA. Priority matches the parent unless the user says otherwise. Assignee: the validator, the person who will run the QA. If no validator is named, use the fallback assignee in field-rules.md and say so in the report. Section: Backlog. Leave Estimated time, Sprint and the due date empty. The validator sets Estimated time after the estimate request comment tags them (SKILL.md step 6).
 
 ## Title
 
@@ -22,37 +22,20 @@ Client and Task Type are the same as the parent. Team is QA. Priority matches th
 
 ## Description
 
+The description is the live QA template (`delivery_template` QA stage in config.json) with its placeholders filled in. Follow "Filling in a template" in [field-rules.md](field-rules.md): keep the headings, every list line, each bold label as written and the order; replace only the `[bracketed]` placeholders; delete the ROUTINE CHECKS AND INCIDENTS section, which is instructions for people. Do not add lines such as a validator or estimate line; the assignee field and the estimate comment carry those.
+
+Copy of the live template as of 2026-12-08, for when the live read fails. Live Asana wins if they differ.
+
 ```html
-<body>
-<strong>OUTCOME</strong>
+<body><strong>OUTCOME</strong>
 Verify the implementation against the agreed acceptance criteria before release.
 
 <strong>CHANGES</strong>
-<ul>
-<li>Test the URLs and page scope in the review environment, on the relevant devices and browsers.</li>
-<li>Check the approved content or design and the affected functionality, including forms, links, phone CTAs and tracking where relevant.</li>
-<li>Check regression risks across the affected template or page scope.</li>
-<li>For affected forms or integrations, verify that a test lead reaches the actual destination. A success message or hidden fields alone do not establish a pass.</li>
-<li>For failures, record expected versus actual behavior, reproduction steps and evidence.</li>
-<li><strong>Proposed validator:</strong> name.</li>
-<li><strong>Estimated time:</strong> The validator confirms.</li>
-<li>Start when the review URL, the scope and the required implementation handoffs are ready.</li>
-</ul>
+<ul><li>Test [URLs/page scope] in [review environment] on [relevant devices/browsers].</li><li>Check approved content/design and affected functionality, including forms, links, phone CTAs and tracking where relevant.</li><li>Check regression risks across the affected template/page scope.</li><li>For affected forms/integrations, verify that a test lead reaches the actual destination; a success message or hidden fields alone do not establish a pass.</li><li>For failures, record expected versus actual behavior, reproduction steps and evidence.</li><li><strong>Before handoff:</strong> add this same task to DX, set Team = QA and Client/Task Type, assign the validator and agree the QA date.</li><li>Start when the review URL, scope and required implementation handoffs are ready. Depend on separate implementation subtasks, never on completion of a parent that must stay open through QA.</li></ul>
 <strong>REFERENCES</strong>
-<ul>
-<li><strong>Parent acceptance criteria:</strong> parent task link.</li>
-<li><strong>Implementation handoff and review URLs:</strong> links.</li>
-<li><strong>Approved version:</strong> link.</li>
-</ul>
+<ul><li><strong>Parent acceptance criteria:</strong> [parent task]</li><li><strong>Implementation handoff/review URLs:</strong> [links]</li><li><strong>Approved version:</strong> [link]</li></ul>
 <strong>DONE WHEN</strong>
-<ul>
-<li>Each applicable acceptance criterion passes, and the tested URLs, environment and evidence are recorded.</li>
-<li>No unresolved release-blocking defects remain.</li>
-<li>This same task is reused for retesting. In-scope failures reopen the relevant implementation task. Do not nest Dev fixes under QA. Unrelated findings need a separate scope decision.</li>
-<li>While waiting for fixes, the blocker, its owner and a follow-up date are recorded. Testing resumes when a new handoff is ready.</li>
-<li>A review environment PASS allows launch. Production verification belongs to the Launch and verify step.</li>
-</ul>
-</body>
+<ul><li>Each applicable acceptance criterion passes; tested URLs/environment and evidence are recorded.</li><li>No unresolved release-blocking defects remain.</li><li>Reuse this task for retesting. In-scope failures reopen the relevant implementation task; do not nest Dev fixes under QA. Unrelated findings need a separate scope decision.</li><li>While waiting for fixes, record the blocker, owner and follow-up date; resume testing when a new handoff is ready.</li><li>Review-environment PASS allows launch; production verification belongs to the launch step.</li></ul></body>
 ```
 
 For an active production incident, also follow the incident policy (`incident_policy_url` in config.json).
@@ -75,9 +58,10 @@ Reuse the same QA task. If a defect is in scope, comment on the implementation t
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5).
-5. Create the QA task with the parent set, the DX project and Backlog section, the assignee, Team QA, and the Client, Task Type and Priority options.
+5. Create the QA task with the parent set, the DX project and Backlog section, the validator as assignee, Team QA, and the Client, Task Type and Priority options.
 6. Set dependencies from the rules above.
-7. Verify and report (SKILL.md step 7).
+7. Post the estimate request comment tagging the assignee, and read it back (SKILL.md step 6).
+8. Report (SKILL.md step 7).
 
 ## Existing tasks
 

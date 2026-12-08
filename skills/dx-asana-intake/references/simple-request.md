@@ -13,50 +13,38 @@ Examples: `[EF] Replace the homepage hero image`, `[RP] Fix the Directions map o
 | Variant | Task Type | Team | Extra |
 |---|---|---|---|
 | Standard change | Enhancement / New Request or Content Update | The executing team | None |
-| Bug | Bug | The executing team | Add the "Bug or incident" lines to CHANGES |
-| Incident | Incident | The executing team | Add the "Bug or incident" lines and the "Incident only" line. P1 is Critical. Policy: `incident_policy_url` in config.json |
-| Recurring QA | Routine Maintenance | QA | Add the "Recurring QA only" lines. A person must set the recurrence on the real task, because the connector cannot |
+| Bug | Bug | The executing team | Keep the `Bug/incident:` line |
+| Incident | Incident | The executing team | Keep the `Bug/incident:`, `Incident only:` and `Incident policy, when applicable:` lines, and `P1 only:` for a P1. P1 is Critical |
+| Recurring QA | Routine Maintenance | QA | Keep the `Recurring QA only:` lines. A person must set the recurrence on the real task, because the connector cannot |
 
 Incidents start the response under the incident policy without waiting for a full brief or sprint. The task does not page anyone by itself, so also tell the user to alert the assignee directly.
 
 ## Description
 
-Copy the structure below. Remove lines that do not apply. Do not copy any USE section from the source template.
+The description is the live Simple Request template with its placeholders filled in. Follow "Filling in a template" in [field-rules.md](field-rules.md).
+
+1. Read the live template's `html_notes` (`source_templates.simple_request` in config.json) and use it as the skeleton.
+2. Keep the four headings and every list line in the template's order, with each bold label written exactly as the template has it, such as `Exact change/check, affected URLs and scope boundaries:` and `Approved copy/design or evidence:`.
+3. Replace each `[bracketed]` placeholder with the facts. On a line that describes what to write instead of using brackets, such as `Bug/incident:`, replace that description with the facts.
+4. `Estimated time:` reads: The assignee sets the Estimated time field, including own checks and expected in-scope feedback.
+5. Delete the lines for variants that do not apply: `Bug/incident:` for a standard change, `Incident only:` unless it is an incident, `P1 only:` unless it is a P1 incident, `Recurring QA only:` unless it is recurring QA, and `Incident policy, when applicable:` unless it is an incident.
+6. Delete the USE section. It is instructions for people, not task content.
+
+**Client email.** If the request came from a client email, put the evidence inside the `Approved copy/design or evidence:` line: sender, date and subject, the client's words in quotes (trimmed of signature and quoted history), then `Gmail thread ID:` and the ID. Downstream tools search for the thread ID to avoid duplicates, so never drop it.
+
+Copy of the live template as of 2026-12-08, for when the live read fails. Live Asana wins if they differ.
 
 ```html
-<body>
-<strong>OUTCOME</strong>
-What must change or be checked, and why it matters. Two sentences at most.
+<body><strong>OUTCOME</strong>
+[What must change or be checked and why it matters; maximum two sentences.]
 
 <strong>CHANGES</strong>
-<ul>
-<li><strong>Exact change or check, affected URLs and scope boundaries:</strong> details.</li>
-<li><strong>Bug or incident:</strong> expected versus actual behavior, reproduction steps, when it was first noticed, how far it extends, current lead or business impact.</li>
-<li><strong>Requested deadline:</strong> the date, or None requested. This is a request, not a delivery commitment.</li>
-<li><strong>Estimated time:</strong> The executor confirms.</li>
-<li><strong>Validation:</strong> self-check, a named reviewer, or separate QA.</li>
-<li><strong>Owner:</strong> the person who should do the work, if known.</li>
-<li><strong>Incident only:</strong> severity and rationale, incident owner, technical responder, Account Management contact, next update. Severity is separate from Priority.</li>
-<li><strong>Recurring QA only:</strong> validator, cadence, next due date, URL, device and check scope.</li>
-</ul>
+<ul><li><strong>Exact change/check, affected URLs and scope boundaries:</strong> [details].</li><li><strong>Bug/incident:</strong> expected vs. actual behavior, reproduction steps, first noticed, extent and current lead/business impact.</li><li><strong>Requested deadline:</strong> [request, not a delivery commitment].</li><li><strong>Estimated time:</strong> [hours/minutes to reach Done When, including own checks and expected in-scope feedback; executor confirms].</li><li><strong>Validation:</strong> [self-check / named reviewer / separate QA if needed].</li><li><strong>Incident only:</strong> [severity + rationale], [incident owner], [technical responder], [AM], [next update]. Keep severity separate from working Priority; P1 defaults to Critical.</li><li><strong>Recurring QA only:</strong> [validator], [cadence], [next due date], [URL/device/check scope]. Team = QA; Task Type = Routine Maintenance.</li></ul>
 <strong>REFERENCES</strong>
-<ul>
-<li><strong>Approved copy, design or evidence:</strong> links.</li>
-<li><strong>Existing request or workstream:</strong> link, if any.</li>
-<li><strong>Gmail thread ID:</strong> only when the request came from a client email.</li>
-</ul>
+<ul><li><strong>Approved copy/design or evidence:</strong> [links]</li><li><strong>Existing request/workstream:</strong> [link, if applicable]</li><li><strong>Incident policy, when applicable:</strong> <a href="https://www.notion.so/bananasmarketing/Incident-Severity-Response-Policy-2e64c23a2157805ab6f7ef6545782440?source=copy_link">https://www.notion.so/bananasmarketing/Incident-Severity-Response-Policy-2e64c23a2157805ab6f7ef6545782440?source=copy_link</a></li></ul>
 <strong>DONE WHEN</strong>
-<ul>
-<li>Observable acceptance criteria.</li>
-<li>The validator verifies the agreed delivery in the review environment or production, with evidence.</li>
-<li>If separate QA is needed, reuse an existing QA task or add one QA subtask (see [qa-task.md](qa-task.md)). The parent stays open through validation.</li>
-<li>P1 only: root cause fixed; the original failure no longer reproduces in production; affected forms, calls and navigation and regression checks pass; a named verifier records evidence and an appropriate stability check; Account Management records client notification. A temporary mitigation alone does not close the incident.</li>
-<li>Recurring QA only: dated PASS or FAIL evidence for the scoped checks; test leads reach the actual destination; existing findings are linked or one Bug or Incident is created per new issue, each with an owner; urgent incidents are escalated; the next occurrence is confirmed. Completing the check closes that cycle, not its unresolved fixes.</li>
-</ul>
-</body>
+<ul><li>[Observable acceptance criteria].</li><li>[Validator] verifies the agreed delivery in [review environment or production], with evidence.</li><li>If separate QA is needed, reuse an existing QA or add one QA subtask. Keep this parent open through validation. QA depends on the implementation handoff, never on completion of this parent.</li><li>P1 only: root cause fixed; original failure no longer reproducible in production; affected forms/calls/navigation and regression checks pass; named verifier records evidence and an appropriate stability check; AM records client notification. Temporary mitigation alone does not close the incident.</li><li>Recurring QA only: record dated PASS/FAIL evidence for scoped checks; verify relevant test leads reach the actual destination. Link existing findings or create one Bug/Incident per new issue with an owner; escalate urgent incidents. Confirm the next occurrence. Completing the check closes that cycle, not its unresolved fixes; do not nest Dev corrections under QA.</li></ul></body>
 ```
-
-If the request came from a client email, add the client's original message to REFERENCES as a blockquote, with sender, date and subject on the first line. Trim the signature and quoted history. Keep the Gmail thread ID. Some downstream tools search for it to avoid duplicates, so never drop it.
 
 ## Procedure
 
@@ -64,8 +52,8 @@ If the request came from a client email, add the client's original message to RE
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5).
-5. Create the task with the create capability, using `project.gid`, `project.backlog_section_gid`, `assignee`, and the Client, Team, Task Type and Priority options from config.json.
-6. Verify and report (SKILL.md step 7).
+5. Create the task, read it back, and post the estimate request comment (SKILL.md step 6). The assignee is the person who will do the work (see [field-rules.md](field-rules.md)).
+6. Report (SKILL.md step 7).
 
 ## Existing tasks
 
@@ -74,7 +62,7 @@ If the work already exists as a task, do not create another. Update it and add i
 1. Read it, including notes and comments.
 2. Add it to the DX project and Backlog section without removing its current projects. It keeps its parent, dependencies and discussion.
 3. Set the DX fields in a second call, after it is a member.
-4. Rewrite the title and description to the structure above. Keep embedded images and attachments exactly as the read returned them. Keep any Gmail thread ID. Move useful history to a comment and keep the original evidence under REFERENCES.
-5. Assignee: if the task is unassigned or work has not started, assign the configured assignee. If someone is already working on it, keep that person, say so in the report and let the assignee decide.
+4. Rewrite the title, and rewrite the description from the live template as above. Keep embedded images and attachments exactly as the read returned them. Keep any Gmail thread ID. Move useful history to a comment and keep the original evidence under REFERENCES.
+5. Assignee: if someone is already working on it, keep that person. If it is unassigned, assign the person who will do the work, or the fallback assignee if nobody is named. Say in the report what you chose.
 6. Leave existing due dates alone. Mention in the report if a date is past or conflicts with the plan.
 7. Do not change fields that belong to other projects.

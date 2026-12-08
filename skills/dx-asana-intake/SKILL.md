@@ -1,6 +1,6 @@
 ---
 name: dx-asana-intake
-description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it with the right fields and dependencies, and asks the executor for an estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
+description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it from the live template with the right fields and dependencies, assigns the person doing the work and comments tagging them for an estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
 ---
 
 # DX Asana intake
@@ -14,6 +14,7 @@ This skill is an addition to the general Pesty Asana tasks skill, not a replacem
 - **Use this skill** when the user names the DX Operations project or board, or asks for a DX request, workstream or QA task.
 - **Do not use it** for tasks in a client's own Asana project (including the DX section inside a client project), Dev Team Backlog, or other boards. Hand those to the general Pesty Asana tasks skill if it is installed, or tell the user this skill only covers DX Operations.
 - **If it is unclear**, for example "file an incident" with no board named, ask: "Should this go on the DX Operations board, or in the client's own project?"
+- **One skill per task.** Once a task is for DX Operations, follow only this skill for it, even if another Asana skill is installed. Do not mix in another skill's fields (such as incident fields), sections, projects, description format or comment rules.
 
 ## Before you start
 
@@ -82,11 +83,11 @@ You need: client, the exact change or check, affected URLs, acceptance criteria,
 
 Show the draft in the chat, then wait (see "Approval gate").
 
-- **New task:** title, template, project and section, assignee, every custom field value, and the full description. For a workstream, every stage with its Team and what it waits for. Include the estimate request comment (step 7) and who it tags, so one approval covers both.
+- **New task:** title, template, project and section, assignee, every custom field value, and the full description. For a workstream, every stage with its Team and what it waits for. Include the estimate request comment (step 6) and who it tags, so one approval covers both.
 - **Update:** each changed value as before and after.
 - **Comment:** the full text.
 
-Write the description to the writing standard in [field-rules.md](references/field-rules.md), inside the template's headings. Write relative dates such as "next Friday" as an exact date with the weekday. [example.md](references/example.md) shows a complete draft.
+Build the description from the template's live `html_notes`, as "Filling in a template" in [field-rules.md](references/field-rules.md) describes: same headings, lines and bold labels, only the placeholders filled. Write the fill-ins to the writing standard in the same file. Write relative dates such as "next Friday" as an exact date with the weekday. [example.md](references/example.md) shows a complete draft.
 
 ## Before you write
 
@@ -96,44 +97,44 @@ Check each item. If one fails, fix it or go back to the user.
 - [ ] You searched for an existing task, and there is no duplicate.
 - [ ] The title starts with the client prefix from config.json, starts with a verb, and has no P1 to P4 prefix.
 - [ ] Every field uses the live GIDs from step 2. Estimated time is empty. Sprint and the due date are empty unless the user gave them.
-- [ ] The draft shows the estimate request comment and who it tags.
-- [ ] The description keeps the template's headings and order, leads with the main point and is safe for the client to read.
+- [ ] The assignee is the person doing the work (or the fallback, flagged in the report).
+- [ ] The draft shows the estimate request comment and the assignee it tags.
+- [ ] The description is the live template's `html_notes` with only the placeholders filled: same headings, same lines, same bold labels, nothing added. It is safe for the client to read.
 - [ ] Every link opens for any teammate. Nothing links to the user's email, private messages, unshared files or local paths.
 - [ ] No bracket placeholders are left.
 - [ ] The HTML follows [asana-capabilities.md](references/asana-capabilities.md).
 
-## Step 6: create or update
+## Step 6: create, comment, read back
 
 Create the task (or parent, then stages) with the capabilities in [asana-capabilities.md](references/asana-capabilities.md). Every new task gets:
 
-- Assignee and section from `assignee` and `project.backlog_section_gid` in config.json.
-- Project `project.gid`.
+- Project `project.gid` and the Backlog section.
+- Assignee: the person who will do the work (see the Assignee row in [field-rules.md](references/field-rules.md)).
 - Client, Team, Task Type and Priority with option GIDs.
-- No Estimated time: the executor sets it (step 7). No Sprint or due date unless the user gave the value.
+- No Estimated time, Sprint or due date unless the user gave the Sprint or date.
 
 Create in small batches and check for duplicates after each batch.
 
+**Then, for every new task, before you report, post the estimate request comment.** This is part of creating the task, not optional and not a later step:
+
+- **Who:** tag the task's assignee. Not a workstream parent: each stage owner estimates their own stage, and the parent never carries the total.
+- **Text:** the comment in [asana-capabilities.md](references/asana-capabilities.md), "Estimate request comment", with the mention markup for the assignee's user GID. Use it as written.
+- **If commenting fails,** say so in the report and give the user the comment text to post by hand.
+
+**Read back.** Read each task and each comment. Compare the title, assignee, section, fields and description with the approved draft; fix any mismatch. Check the description still has every heading and bold label of the template and no `[bracket]`. If the mention shows as raw tags or plain text, the assignee was not notified: say so in the report.
+
 **One summary comment.** After multi-step work on an existing task, post one comment at the end that says what was done and what happens next. Do not post one comment per step. The comment goes through the approval gate too.
 
-## Step 7: ask the executor for an estimate
+## Step 7: report
 
-The person who will do the work sets Estimated time. Never fill it in yourself. After each new task is created and verified, post one comment on it that tags the executor and asks for the estimate.
-
-- **Who to tag:** the person on the Owner line (Simple Request), the stage's owner (workstream stage), or the proposed validator (QA task). Find their Asana user GID by name or email. If no owner is known, or you can't find the user, tag the assignee and ask them to name the owner.
-- **Which tasks:** every new task that someone will execute. Not a workstream parent: each executor estimates their own stage, and the parent never carries the total.
-- **Text:** use the comment in [asana-capabilities.md](references/asana-capabilities.md), "Estimate request comment", with its mention markup.
-- **Check it:** read the comment back. If the mention shows as raw tags or plain text instead of a tag, the person was not notified. Say so in the report so the user can tag them by hand.
-
-## Step 8: verify and report
-
-Read each task back and compare it with what you intended. Fix any mismatch before reporting. Then report, in this order:
+Report, in this order:
 
 1. Task links and the template used, with one sentence on why.
-2. Fields you set.
-3. Fields you left empty on purpose (Estimated time, Sprint, due date) and why, and who was asked for the estimate.
-4. Anything you assumed (a proposed Priority, a guessed Team, a missing prefix), so the user can correct it.
-5. Dependencies you set, or could not set.
-6. A reminder that the creator follows up until the assignee confirms the receiving owner.
+2. Assignee and fields you set.
+3. The estimate comment: posted and tagging whom, with its link, or why not.
+4. Fields you left empty on purpose (Estimated time, Sprint, due date) and why.
+5. Anything you assumed (a fallback assignee, a proposed Priority, a guessed Team, a `TBC` fill-in), so the user can correct it.
+6. Dependencies you set, or could not set.
 
 ## Do not
 
@@ -142,7 +143,9 @@ Read each task back and compare it with what you intended. Fix any mismatch befo
 - Do not create a duplicate. Search first.
 - Do not create tasks in any other project, and do not add new tasks to other team backlogs. Existing tasks keep their current projects.
 - Do not edit, complete or assign the source template tasks.
-- Do not set Estimated time. The executor sets it. Do not set Sprint or the due date unless the user gave the value.
+- Do not set Estimated time. The assignee sets it after the estimate comment. Do not set Sprint or the due date unless the user gave the value.
 - Do not put Dev corrections under a QA task.
 - Do not leave bracket placeholders in a created task. Ask for the missing detail first.
+- Do not add, rename or drop template lines, labels or headings. Fill in the placeholders only.
+- Do not finish without the estimate request comment on every new task that someone will execute.
 - Do not write em dashes, en dashes, emojis or filler into task text.

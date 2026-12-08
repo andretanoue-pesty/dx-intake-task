@@ -23,3 +23,15 @@ Run on 2026-12-08 against the live DX Operations project, through the Asana conn
 ## Test tasks
 
 The test created four tasks in DX Backlog. Their titles say to delete them after review.
+
+## Run 2: template fidelity and the estimate comment (2026-12-08)
+
+Changes tested: descriptions are the live template with only the placeholders filled; the assignee is the person doing the work; the estimate comment is part of creating each task and tags the assignee.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Create a Simple Request whose description keeps every template heading and bold label, with the variant lines removed and a nested list inside one placeholder | Pass. The description read back exactly as sent, nested list included |
+| 2 | Post the estimate comment in the new wording, tagging the assignee | Pass. The mention rendered as "@André Tanoue"; bold kept |
+| 3 | Fields, section and title prefix after create | Pass. Backlog; Client, Team, Priority set; Estimated time and Sprint empty |
+
+The test task was deleted after the check. Tagging someone other than André was not tested, to avoid notifying teammates.
