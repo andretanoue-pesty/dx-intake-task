@@ -13,6 +13,60 @@
       "rule": "Holds the templates. Never create or move tasks here."
     }
   },
+  "dev_backlog": {
+    "name": "Dev Team Backlog",
+    "gid": "1213352156117005",
+    "backlog_section": {
+      "name": "📥 Backlog",
+      "gid": "1213352158608600"
+    },
+    "rule": "Every new DX task and subtask is also added to this project, in the Backlog section, and its Dev fields are filled. Shared fields (Client, Team, Task Type, Priority, Estimated time, Sprint) carry over from DX and are not set twice.",
+    "fields": {
+      "tpm": {
+        "name": "TPM",
+        "gid": "1214715424749999",
+        "type": "people",
+        "rule": "The TPM: assignee.gid."
+      },
+      "original_request_date": {
+        "name": "Original Request Date",
+        "gid": "1212929687672063",
+        "type": "date",
+        "rule": "The date the requester first asked (for example the client email's date). If unknown, today. Never a future date."
+      },
+      "pesty_site": {
+        "name": "Pesty Site",
+        "gid": "1216186233465466",
+        "type": "enum",
+        "rule": "The client's production site. Match live options by the client name or domain; prefer the option without STG/staging. Use a staging option only when the work is only on staging. If no option matches, or several production options match, ask."
+      },
+      "incident_severity": {
+        "name": "Incident Severity",
+        "gid": "1212739714087118",
+        "type": "enum",
+        "rule": "Incident and Bug only: the severity from the description (P1 – Critical, P2 – High, P3 – Medium, P4 – Low). Leave empty for other task types."
+      },
+      "qa_reported_by": {
+        "name": "QA Reported By",
+        "gid": "1218143285256525",
+        "type": "enum",
+        "rule": "Incident and Bug only: Client if the client reported it, Internal team otherwise. Leave empty for other task types."
+      },
+      "phase": {
+        "name": "Phase",
+        "gid": "1213391523648472",
+        "type": "enum",
+        "rule": "Leave empty. It is for website build phases."
+      },
+      "website_launch_date": {
+        "name": "Website Launch Date",
+        "gid": "1213471060276422",
+        "type": "date",
+        "rule": "Leave empty."
+      }
+    },
+    "live_lookup": "Read this project with get_project (include_sections, custom_field_settings with enum options) in the same pre-flight as DX. Match the section and each field and option by exact name, as for DX."
+  },
   "assignee": {
     "name": "Andre Tanoue",
     "gid": "1213804605282484",

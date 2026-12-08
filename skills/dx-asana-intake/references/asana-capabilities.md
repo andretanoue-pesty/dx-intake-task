@@ -38,6 +38,23 @@ Avoid preview or dry-run variants of these tools, such as `*_preview` names. Cre
 - **Cross-listing.** Asana automations may add a task to other workspace projects; many DX tasks also appear in a Dev team project. That is expected. Do not remove it, and do not add it yourself.
 - **Limits.** These tools may be unable to change project fields, native templates, saved views, recurrence, the project overview or automation rules. If the work needs one of these, say so in the report and leave it to a person.
 
+## Adding a task to the Dev Team Backlog
+
+Two calls per task, in this order. Setting a Dev-only field in the same call that adds the project fails with "Custom field ... is not on given object" (tested 2026-12-08).
+
+1. Connector `update_tasks` with `add_projects: [{"project_id": "<dev_backlog.gid>", "section_id": "<dev_backlog.backlog_section.gid>"}]`. REST: `POST /tasks/{task_gid}/addProject` with `{"data": {"project": "...", "section": "..."}}`.
+2. Connector `update_tasks` with the Dev fields. REST: `PUT /tasks/{task_gid}`. Value shapes: people field, a list of user GIDs (`["1213804605282484"]`); date field, `{"date": "YYYY-MM-DD"}`; enum field, the option GID.
+
+```json
+{
+  "1214715424749999": ["1213804605282484"],
+  "1212929687672063": { "date": "2026-12-08" },
+  "1216186233465466": "1216186233465468",
+  "1212739714087118": "1212739714087122",
+  "1218143285256525": "1218143285256527"
+}
+```
+
 ## Example create payload
 
 One task: client EcoForce, Team Dev, Task Type Content Update, Priority Medium. Use the live GIDs from the session's lookup; these come from [config.json](config.json).
@@ -87,7 +104,7 @@ Read the comment back. If it shows raw tags, or the name as plain text instead o
 
 ## Verify after writing
 
-Read each task back and check: name (including the client prefix), assignee, DX project and section membership, custom field values, parent, and dependencies. Read subtasks one by one. Compare with what you intended. Fix any mismatch before reporting.
+Read each task back and check: name (including the client prefix), assignee, DX and Dev Team Backlog memberships and sections, Dev fields, custom field values, parent, and dependencies. Read subtasks one by one. Compare with what you intended. Fix any mismatch before reporting.
 
 ## Draft-only mode (no Asana access)
 

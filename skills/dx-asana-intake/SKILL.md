@@ -1,18 +1,18 @@
 ---
 name: dx-asana-intake
-description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it from the live template with the right fields and dependencies, assigns it to the TPM and comments tagging them for the estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
+description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it from the live template with the right fields and dependencies, assigns it to the TPM, adds it to the Dev Team Backlog with its Dev fields, and comments tagging the TPM for the estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
 ---
 
 # DX Asana intake
 
-Create or update one task (or one parent with its stages) in the DX Operations project in Asana. Works with any AI assistant: it uses capability names rather than one vendor's tool names, supports an Asana connector or the Asana REST API, and falls back to a draft for manual entry when the assistant has no Asana access.
+Create or update one task (or one parent with its stages) in the DX Operations project in Asana, and add it to the Dev Team Backlog with its Dev fields. Works with any AI assistant: it uses capability names rather than one vendor's tool names, supports an Asana connector or the Asana REST API, and falls back to a draft for manual entry when the assistant has no Asana access.
 
 ## Scope
 
 This skill is an addition to the general Pesty Asana tasks skill, not a replacement. It covers only the DX Operations project (`project.gid` in config.json).
 
 - **Use this skill** when the user names the DX Operations project or board, or asks for a DX request, workstream or QA task.
-- **Do not use it** for tasks in a client's own Asana project (including the DX section inside a client project), Dev Team Backlog, or other boards. Hand those to the general Pesty Asana tasks skill if it is installed, or tell the user this skill only covers DX Operations.
+- **Do not use it** for tasks that belong only to a client's own Asana project (including the DX section inside a client project), only to the Dev Team Backlog, or to other boards. Hand those to the general Pesty Asana tasks skill if it is installed, or tell the user this skill only covers DX Operations.
 - **If it is unclear**, for example "file an incident" with no board named, ask: "Should this go on the DX Operations board, or in the client's own project?"
 - **One skill per task.** Once a task is for DX Operations, follow only this skill for it, even if another Asana skill is installed. Do not mix in another skill's fields (such as incident fields), sections, projects, description format or comment rules.
 
@@ -70,6 +70,7 @@ Run once per session, before creating or changing anything. Follow `live_lookup`
 5. If a live GID differs from config.json, use the live value and tell the user config.json needs updating.
 6. If the live read fails, stop and tell the user. Only if the user explicitly agrees, use the GIDs in config.json, and say in the report that they were not checked live.
 7. If the user names a client not in `clients`, check the live Client options before saying it does not exist.
+8. Read the Dev Team Backlog (`dev_backlog.gid`) the same way: find the 📥 Backlog section and each field in `dev_backlog.fields` by exact name, with its options. Same rules for missing names and drift.
 
 ## Step 3: search for an existing task
 
@@ -83,7 +84,7 @@ You need: client, the exact change or check, affected URLs, acceptance criteria,
 
 Show the draft in the chat, then wait (see "Approval gate").
 
-- **New task:** title, template, project and section, assignee, every custom field value, and the full description. For a workstream, every stage with its Team and what it waits for. Include the estimate request comment (step 6) and who it tags, so one approval covers both.
+- **New task:** title, template, projects and sections (DX Backlog and Dev Team Backlog › 📥 Backlog), assignee, every custom field value including the Dev fields, and the full description. For a workstream, every stage with its Team and what it waits for. Include the estimate request comment (step 6) and who it tags, so one approval covers both.
 - **Update:** each changed value as before and after.
 - **Comment:** the full text.
 
@@ -98,6 +99,7 @@ Check each item. If one fails, fix it or go back to the user.
 - [ ] The title starts with the client prefix from config.json, starts with a verb, and has no P1 to P4 prefix.
 - [ ] Every field uses the live GIDs from step 2. Estimated time is empty. Sprint and the due date are empty unless the user gave them.
 - [ ] The assignee is the TPM (`assignee` in config.json).
+- [ ] The Dev fields follow `dev_backlog.fields`: TPM, Original Request Date and Pesty Site on every task; Incident Severity and QA Reported By on Incidents and Bugs; Phase and Website Launch Date empty.
 - [ ] The draft shows the estimate request comment, tagging the TPM.
 - [ ] The description is the live template's `html_notes` with only the placeholders filled: same headings, same lines, same bold labels, nothing added. It is safe for the client to read.
 - [ ] Every link opens for any teammate. Nothing links to the user's email, private messages, unshared files or local paths.
@@ -115,13 +117,18 @@ Create the task (or parent, then stages) with the capabilities in [asana-capabil
 
 Create in small batches and check for duplicates after each batch.
 
+**Then add every new task and subtask to the Dev Team Backlog**, in two calls per task, in this order (Asana rejects a field that is not yet on the task):
+
+1. Add the project `dev_backlog.gid` with the section `dev_backlog.backlog_section.gid`. Keep the DX membership.
+2. Set the Dev fields from `dev_backlog.fields`: TPM, Original Request Date, Pesty Site, and for Incidents and Bugs, Incident Severity and QA Reported By. Client, Team, Task Type and Priority are shared and already set.
+
 **Then, for every new task, before you report, post the estimate request comment.** This is part of creating the task, not optional and not a later step:
 
 - **Who:** tag the assignee, the TPM. The TPM gets the estimate from the person doing the work and fills in the field. Not a workstream parent: each stage is estimated on its own, and the parent never carries the total.
 - **Text:** the comment in [asana-capabilities.md](references/asana-capabilities.md), "Estimate request comment", with the mention markup for the assignee's user GID. Use it as written.
 - **If commenting fails,** say so in the report and give the user the comment text to post by hand.
 
-**Read back.** Read each task and each comment. Compare the title, assignee, section, fields and description with the approved draft; fix any mismatch. Check the description still has every heading and bold label of the template and no `[bracket]`. If the mention shows as raw tags or plain text, the TPM was not notified: say so in the report.
+**Read back.** Read each task and each comment. Compare the title, assignee, both project memberships and sections, all fields (DX and Dev) and description with the approved draft; fix any mismatch. Check the description still has every heading and bold label of the template and no `[bracket]`. If the mention shows as raw tags or plain text, the TPM was not notified: say so in the report.
 
 **One summary comment.** After multi-step work on an existing task, post one comment at the end that says what was done and what happens next. Do not post one comment per step. The comment goes through the approval gate too.
 
@@ -130,10 +137,10 @@ Create in small batches and check for duplicates after each batch.
 Report, in this order:
 
 1. Task links and the template used, with one sentence on why.
-2. Assignee and fields you set.
+2. Projects and sections (DX and Dev Team Backlog), assignee, and the fields you set, Dev fields included.
 3. The estimate comment: posted and tagging whom, with its link, or why not.
 4. Fields you left empty on purpose (Estimated time, Sprint, due date) and why.
-5. Anything you assumed (a proposed Priority, a guessed Team, a `TBC` fill-in), so the user can correct it.
+5. Anything you assumed (a proposed Priority, the Pesty Site match, an Original Request Date of today because the request date was unknown, a guessed Team, a `TBC` fill-in), so the user can correct it.
 6. Dependencies you set, or could not set.
 
 ## Do not
@@ -141,7 +148,7 @@ Report, in this order:
 - Do not create, update or comment before the user approves that exact draft.
 - Do not link to sources only the user can open.
 - Do not create a duplicate. Search first.
-- Do not create tasks in any other project, and do not add new tasks to other team backlogs. Existing tasks keep their current projects.
+- Do not create tasks in any project other than DX Operations, and add them to no project other than the Dev Team Backlog. Existing tasks keep their current projects.
 - Do not edit, complete or assign the source template tasks.
 - Do not set Estimated time. The TPM fills it in from the executor's estimate after the comment. Do not set Sprint or the due date unless the user gave the value.
 - Do not put Dev corrections under a QA task.

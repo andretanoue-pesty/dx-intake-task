@@ -68,8 +68,8 @@ Rules for stages:
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information, including the exact deliverable and who checks the result (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5). The draft lists every stage with its Team and what it waits for.
-5. Create the parent first in the DX project and Backlog, assigned to the TPM. Note its GID. The parent gets no estimate request comment.
-6. Create the stage subtasks in batches of at most 3, in this order: scope, content, design, approval, implement, qa, launch. Each has the parent set, the DX project and Backlog section, the TPM as assignee and its fields. After each batch, read the parent's subtasks and confirm there are no duplicates. Record each new GID against its stage key.
+5. Create the parent first in the DX project and Backlog, assigned to the TPM. Note its GID. Add it to the Dev Team Backlog with its Dev fields (SKILL.md step 6). The parent gets no estimate request comment.
+6. Create the stage subtasks in batches of at most 3, in this order: scope, content, design, approval, implement, qa, launch. Each has the parent set, the DX project and Backlog section, the TPM as assignee and its fields. Add each stage to the Dev Team Backlog with its Dev fields (SKILL.md step 6). After each batch, read the parent's subtasks and confirm there are no duplicates. Record each new GID against its stage key.
 7. Create the two feedback rounds with parent set to the new Design task's GID. Read the Design task's subtasks to confirm there are exactly two.
 8. Set dependencies in one update call, using the new GIDs that match the template. Then read each stage back and compare with the template.
 9. Post the estimate request comment on every stage, tagging the TPM (SKILL.md step 6), and read each comment back.

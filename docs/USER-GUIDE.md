@@ -11,8 +11,9 @@ You describe a website request in plain language. The assistant:
 3. Asks for anything missing, in one message.
 4. Shows you a draft: title, template, assignee, fields and description. The description is the live Asana template with only its placeholders filled in, so every heading and bold label matches the template. For a change to an existing task, it shows each value before and after. For a comment, it shows the full text.
 5. Writes to Asana only after you approve that exact draft. If you change the draft, it shows it again.
-6. Posts a comment on each new task that tags André (the TPM) and asks for the Estimated time.
-7. Reads the task and comment back and reports what it set and what it left empty.
+6. Adds each task to the Dev Team Backlog (📥 Backlog) and fills its Dev fields: TPM, Original Request Date, Pesty Site, and for bugs and incidents, Incident Severity and QA Reported By.
+7. Posts a comment on each new task that tags André (the TPM) and asks for the Estimated time.
+8. Reads the task and comment back and reports what it set and what it left empty.
 
 Every task is assigned to André as TPM. It never sets Estimated time: André fills it in with the estimate from the person doing the work, after the comment tags André. It does not set Sprint or due dates unless you give those values.
 
@@ -129,7 +130,7 @@ A yes means Delivery Workstream.
 After it creates or updates tasks, the assistant reports, in order:
 
 1. The task links and the template used, with one sentence on why.
-2. The assignee and the fields it set.
+2. The projects (DX and Dev Team Backlog), the assignee and the fields it set.
 3. The estimate comment: who it tagged, with a link, or why it couldn't post it.
 4. The fields it left empty on purpose (Estimated time, Sprint, due date) and why.
 5. Anything it assumed, such as a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
@@ -141,6 +142,7 @@ After it creates or updates tasks, the assistant reports, in order:
 - For work across several clients, say so. The assistant uses the All / Multi Clients option and the `[Multi-Client]` prefix.
 - Give Priority if you know it. Otherwise the assistant proposes one and marks it in the report.
 - Name who will do the work. The assistant puts them in the template line that asks for them, such as Validation.
+- Say when the client first asked, if it wasn't today. That date goes in Original Request Date.
 - Paste the Gmail thread ID or the client's original email when you have it. The assistant keeps the thread ID in the task.
 - If an incident is active, alert the assignee directly as well. Creating the task doesn't start the response.
 

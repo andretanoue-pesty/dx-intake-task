@@ -15,6 +15,21 @@ Values come from [config.json](config.json). Use option GIDs, never display name
 | Due date | Leave empty at intake. Put any requested deadline in CHANGES. The date is confirmed when the task moves to To Do. |
 | Followers | None by default. |
 
+## Dev Team Backlog fields
+
+Every new DX task and subtask is also in the Dev Team Backlog (`dev_backlog` in config.json). Set these there, after adding the task to that project:
+
+| Field | Rule |
+|---|---|
+| TPM | The TPM (`assignee.gid`). |
+| Original Request Date | The date the requester first asked, such as the client email's date. If unknown, today, and say so in the report. |
+| Pesty Site | The client's production site, matched by client name or domain in the live options. Use a staging option only for staging-only work. No match, or several production matches: ask. |
+| Incident Severity | Incident and Bug only, matching the severity in the description (P1 – Critical to P4 – Low). Otherwise empty. |
+| QA Reported By | Incident and Bug only: Client if the client reported it, otherwise Internal team. Otherwise empty. |
+| Phase, Website Launch Date | Empty. They are for website builds. |
+
+Do not use the Dev project's other legacy fields (such as Impact Type, Severity Rationale or Estimated Effort). The severity rationale belongs in the description's `Incident only:` line.
+
 **Estimates and feedback.** Before planned work starts, the executor confirms scope, inputs, estimated hours and delivery date. The initial estimate covers execution, the assignee's own checks and expected feedback within the agreed scope. Record assumed review rounds where relevant. Normal feedback is handled on the same task inside that estimate. If the forecast goes over the estimate or threatens a committed date, the executor flags the reason and the revised forecast to the assignee early, and Account Management communicates any agreed date change. An overrun is not automatically new scope.
 
 ## Filling in a template

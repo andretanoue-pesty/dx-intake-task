@@ -58,7 +58,7 @@ Reuse the same QA task. If a defect is in scope, comment on the implementation t
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5).
-5. Create the QA task with the parent set, the DX project and Backlog section, the TPM as assignee, Team QA, and the Client, Task Type and Priority options.
+5. Create the QA task with the parent set, the DX project and Backlog section, the TPM as assignee, Team QA, and the Client, Task Type and Priority options. Then add it to the Dev Team Backlog with its Dev fields (SKILL.md step 6).
 6. Set dependencies from the rules above.
 7. Post the estimate request comment tagging the TPM, and read it back (SKILL.md step 6).
 8. Report (SKILL.md step 7).

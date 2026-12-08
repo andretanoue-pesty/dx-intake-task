@@ -35,3 +35,12 @@ Changes tested: descriptions are the live template with only the placeholders fi
 | 3 | Fields, section and title prefix after create | Pass. Backlog; Client, Team, Priority set; Estimated time and Sprint empty |
 
 The test task was deleted after the check. Tagging someone other than André was not tested, to avoid notifying teammates.
+
+## Run 3: Dev Team Backlog (2026-12-08)
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Add a new DX task to Dev Team Backlog › 📥 Backlog and set the Dev fields in the same update | Fail, as expected: "Custom field ... is not on given object". The skill now uses two calls |
+| 2 | Add the project in one call, then set TPM, Original Request Date, Pesty Site, Incident Severity and QA Reported By in a second call | Pass. Both memberships kept; all five fields read back correctly; shared fields (Client, Team, Task Type, Priority) carried over |
+
+The test task was deleted after the check.
