@@ -85,7 +85,7 @@
       "gid": "1207485061591547",
       "type": "number",
       "status": "Confirmed 2026-12-03. Replaced the Estimated Effort enum. The templates use this field.",
-      "rule": "Fill only when the requester gives an estimate in hours and minutes. Never convert effort ranges into hours. The unit (hours or minutes) must be confirmed by the DX owner before the first write; until then, do not write this field."
+      "rule": "Set by the executor. The skill never writes this field. It asks the executor in a comment after the task is created."
     }
   },
   "clients": [

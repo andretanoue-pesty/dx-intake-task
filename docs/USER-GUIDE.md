@@ -13,7 +13,9 @@ You describe a website request in plain language. The assistant:
 5. Writes to Asana only after you approve that exact draft. If you change the draft, it shows it again.
 6. Reads the task back and reports what it set and what it left empty.
 
-It does not set Estimated time, Sprint or due dates unless you give those values.
+It never sets Estimated time. After creating a task, it posts a comment that tags the person who will do the work and asks them to set it. It does not set Sprint or due dates unless you give those values.
+
+This skill covers only the **DX Operations** board. It works alongside the general Pesty Asana tasks skill, which handles tasks in each client's own project. If your request doesn't name a board, the assistant asks which one you mean.
 
 If you share a Slack thread, an email or notes without asking for a task, it lists what could become a task and lets you choose. It doesn't draft anything until you do.
 
@@ -127,7 +129,7 @@ After it creates or updates tasks, the assistant reports, in order:
 
 1. The task links and the template used, with one sentence on why.
 2. The fields it set.
-3. The fields it left empty on purpose (Estimated time, Sprint, due date) and why.
+3. The fields it left empty on purpose (Estimated time, Sprint, due date) and why, and who it asked for the estimate.
 4. Anything it assumed, such as a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
 5. Dependencies it set, or couldn't set.
 6. A reminder that the creator follows up until the assignee confirms the receiving owner.

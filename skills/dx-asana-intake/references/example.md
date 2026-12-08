@@ -9,7 +9,8 @@ A complete Simple Request draft, incident variant, written to the writing standa
 - **Project and section:** DX Operations, Backlog.
 - **Assignee:** the configured assignee. **Owner line:** the developer named by the user.
 - **Fields:** Client: Example Pest Co. Team: Dev. Task Type: Incident. Priority: High (proposed, because leads are lost but phone leads still work; please confirm).
-- **Left empty on purpose:** Estimated time, Sprint and due date, because none were given.
+- **Left empty on purpose:** Estimated time, because the developer sets it. Sprint and due date, because none were given.
+- **Estimate request comment:** after the task is created, one comment tagging the developer, asking them to set Estimated time (text in asana-capabilities.md).
 
 ## Description (`html_notes` source)
 

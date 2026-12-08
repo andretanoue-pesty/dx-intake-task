@@ -17,6 +17,7 @@ The skill describes actions by capability, so any AI assistant can follow it. Us
 | Add to project | Add an existing task to a project and section without removing its other projects | add_projects | `POST /tasks/{task_gid}/addProject` |
 | Move to a section | Put a task in the right section of a project it is already in | update_tasks or add_projects | `POST /sections/{section_gid}/addTask` |
 | Comment | Add a comment | add_comment | `POST /tasks/{task_gid}/stories` |
+| Find a user | Look up a person's user GID by name or email, to tag them | search_objects (resource_type user) or get_users | `GET /workspaces/{workspace_gid}/typeahead?resource_type=user&query=...` |
 
 Avoid preview or dry-run variants of these tools, such as `*_preview` names. Create and update the real task.
 
@@ -73,6 +74,17 @@ REST API (`POST /tasks`):
   }
 }
 ```
+
+## Estimate request comment
+
+Post this on each new task that someone will execute (SKILL.md step 7). Send it as rich text (`html_text`), because only the mention markup tags and notifies the person. Replace `{executor_gid}` with the executor's user GID and `{assignee_name}` with the assignee's first name from config.json.
+
+```xml
+<body><a data-asana-gid="{executor_gid}"/> please set the <strong>Estimated time</strong> field on this task before work starts.
+<ul><li>Include execution, your own checks and expected feedback within the agreed scope.</li><li>Note any review rounds you assumed.</li><li>If the work may run over the estimate or affect a committed date, flag it to {assignee_name} early.</li></ul></body>
+```
+
+Read the comment back. If it shows raw tags, or the name as plain text instead of a tag, the route stored it as literal text and nobody was notified. Do not post it again. Tell the user so they can tag the person by hand.
 
 ## Verify after writing
 

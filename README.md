@@ -2,6 +2,8 @@
 
 Agent skill for creating and updating DX Operations website tasks in Asana: Simple Requests (bug, incident and recurring QA variants), Delivery Workstreams with their stages, and release QA tasks.
 
+It is an addition to the general Pesty Asana tasks skill, not a replacement: this skill covers only the DX Operations board, and the general skill covers tasks in each client's own project.
+
 Portable: the procedure uses capability names, and every workspace-specific ID lives in one file, `skills/dx-asana-intake/references/config.json`.
 
 ## Layout

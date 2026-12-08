@@ -1,11 +1,19 @@
 ---
 name: dx-asana-intake
-description: Create or update DX Operations tasks in Asana for website work. Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, confirms and creates it with the right fields, dependencies and verification. Use when someone asks to log, file, intake or update a DX website request, bug, incident, workstream or QA task in Asana.
+description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it with the right fields and dependencies, and asks the executor for an estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
 ---
 
 # DX Asana intake
 
 Create or update one task (or one parent with its stages) in the DX Operations project in Asana. Works with any AI assistant: it uses capability names rather than one vendor's tool names, supports an Asana connector or the Asana REST API, and falls back to a draft for manual entry when the assistant has no Asana access.
+
+## Scope
+
+This skill is an addition to the general Pesty Asana tasks skill, not a replacement. It covers only the DX Operations project (`project.gid` in config.json).
+
+- **Use this skill** when the user names the DX Operations project or board, or asks for a DX request, workstream or QA task.
+- **Do not use it** for tasks in a client's own Asana project (including the DX section inside a client project), Dev Team Backlog, or other boards. Hand those to the general Pesty Asana tasks skill if it is installed, or tell the user this skill only covers DX Operations.
+- **If it is unclear**, for example "file an incident" with no board named, ask: "Should this go on the DX Operations board, or in the client's own project?"
 
 ## Before you start
 
@@ -74,7 +82,7 @@ You need: client, the exact change or check, affected URLs, acceptance criteria,
 
 Show the draft in the chat, then wait (see "Approval gate").
 
-- **New task:** title, template, project and section, assignee, every custom field value, and the full description. For a workstream, every stage with its Team and what it waits for.
+- **New task:** title, template, project and section, assignee, every custom field value, and the full description. For a workstream, every stage with its Team and what it waits for. Include the estimate request comment (step 7) and who it tags, so one approval covers both.
 - **Update:** each changed value as before and after.
 - **Comment:** the full text.
 
@@ -87,7 +95,8 @@ Check each item. If one fails, fix it or go back to the user.
 - [ ] The user approved this exact draft.
 - [ ] You searched for an existing task, and there is no duplicate.
 - [ ] The title starts with the client prefix from config.json, starts with a verb, and has no P1 to P4 prefix.
-- [ ] Every field uses the live GIDs from step 2. Estimated time, Sprint and the due date are empty unless the user gave them.
+- [ ] Every field uses the live GIDs from step 2. Estimated time is empty. Sprint and the due date are empty unless the user gave them.
+- [ ] The draft shows the estimate request comment and who it tags.
 - [ ] The description keeps the template's headings and order, leads with the main point and is safe for the client to read.
 - [ ] Every link opens for any teammate. Nothing links to the user's email, private messages, unshared files or local paths.
 - [ ] No bracket placeholders are left.
@@ -100,19 +109,28 @@ Create the task (or parent, then stages) with the capabilities in [asana-capabil
 - Assignee and section from `assignee` and `project.backlog_section_gid` in config.json.
 - Project `project.gid`.
 - Client, Team, Task Type and Priority with option GIDs.
-- No Estimated time, Sprint or due date unless the user gave the value.
+- No Estimated time: the executor sets it (step 7). No Sprint or due date unless the user gave the value.
 
 Create in small batches and check for duplicates after each batch.
 
 **One summary comment.** After multi-step work on an existing task, post one comment at the end that says what was done and what happens next. Do not post one comment per step. The comment goes through the approval gate too.
 
-## Step 7: verify and report
+## Step 7: ask the executor for an estimate
+
+The person who will do the work sets Estimated time. Never fill it in yourself. After each new task is created and verified, post one comment on it that tags the executor and asks for the estimate.
+
+- **Who to tag:** the person on the Owner line (Simple Request), the stage's owner (workstream stage), or the proposed validator (QA task). Find their Asana user GID by name or email. If no owner is known, or you can't find the user, tag the assignee and ask them to name the owner.
+- **Which tasks:** every new task that someone will execute. Not a workstream parent: each executor estimates their own stage, and the parent never carries the total.
+- **Text:** use the comment in [asana-capabilities.md](references/asana-capabilities.md), "Estimate request comment", with its mention markup.
+- **Check it:** read the comment back. If the mention shows as raw tags or plain text instead of a tag, the person was not notified. Say so in the report so the user can tag them by hand.
+
+## Step 8: verify and report
 
 Read each task back and compare it with what you intended. Fix any mismatch before reporting. Then report, in this order:
 
 1. Task links and the template used, with one sentence on why.
 2. Fields you set.
-3. Fields you left empty on purpose (Estimated time, Sprint, due date) and why.
+3. Fields you left empty on purpose (Estimated time, Sprint, due date) and why, and who was asked for the estimate.
 4. Anything you assumed (a proposed Priority, a guessed Team, a missing prefix), so the user can correct it.
 5. Dependencies you set, or could not set.
 6. A reminder that the creator follows up until the assignee confirms the receiving owner.
@@ -124,7 +142,7 @@ Read each task back and compare it with what you intended. Fix any mismatch befo
 - Do not create a duplicate. Search first.
 - Do not create tasks in any other project, and do not add new tasks to other team backlogs. Existing tasks keep their current projects.
 - Do not edit, complete or assign the source template tasks.
-- Do not set Estimated time, Sprint or the due date unless the user gave the value.
+- Do not set Estimated time. The executor sets it. Do not set Sprint or the due date unless the user gave the value.
 - Do not put Dev corrections under a QA task.
 - Do not leave bracket placeholders in a created task. Ask for the missing detail first.
 - Do not write em dashes, en dashes, emojis or filler into task text.

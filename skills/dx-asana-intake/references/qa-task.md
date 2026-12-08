@@ -14,7 +14,7 @@ Do not use it for a recurring health check. That is a Simple Request, recurring 
 
 ## Fields
 
-Client and Task Type are the same as the parent. Team is QA. Priority matches the parent unless the user says otherwise. Assignee and section as in field-rules.md. Name the proposed validator in the description. The assignee confirms the validator and agrees the QA date before handoff, and the validator then takes over the task. Leave Estimated time, Sprint and the due date empty.
+Client and Task Type are the same as the parent. Team is QA. Priority matches the parent unless the user says otherwise. Assignee and section as in field-rules.md. Name the proposed validator in the description. The assignee confirms the validator and agrees the QA date before handoff, and the validator then takes over the task. Leave Estimated time, Sprint and the due date empty. The validator sets Estimated time after the estimate request comment tags them (SKILL.md step 7).
 
 ## Title
 
