@@ -9,11 +9,13 @@ You describe a website request in plain language. The assistant:
 1. Picks the right template: Simple Request, Delivery Workstream, or release QA task.
 2. Checks Asana for an existing task, so nothing gets duplicated.
 3. Asks for anything missing, in one message.
-4. Shows you a draft: title, template, fields and description.
-5. Creates the task only after you confirm.
+4. Shows you a draft: title, template, fields and description. For a change to an existing task, it shows each value before and after. For a comment, it shows the full text.
+5. Writes to Asana only after you approve that exact draft. If you change the draft, it shows it again.
 6. Reads the task back and reports what it set and what it left empty.
 
 It does not set Estimated time, Sprint or due dates unless you give those values.
+
+If you share a Slack thread, an email or notes without asking for a task, it lists what could become a task and lets you choose. It doesn't draft anything until you do.
 
 ## Before you start
 

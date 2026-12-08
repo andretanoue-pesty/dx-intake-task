@@ -14,6 +14,18 @@ Create or update one task (or one parent with its stages) in the DX Operations p
 3. Read [Asana capabilities](references/asana-capabilities.md). Use an Asana connector if you have one, otherwise the Asana REST API with the person's own access. If you have neither, work in draft-only mode as that file describes, and never claim a task was created.
 4. Load only the template reference you need (step 1 below).
 
+## Approval gate
+
+Nothing is written to Asana until the user has approved that exact change. This covers:
+
+- **Creating** a task or subtask.
+- **Updating** a task: title, description, custom fields, assignee, due date, section, projects, dependencies, followers or completion.
+- **Commenting.**
+
+Approval covers only the draft it was given for. If the user changes the draft, show it again and wait again. If the user said "create it now" before seeing a draft, that counts for that request only, not for later changes.
+
+**Shared material without a request.** If the user shares a Slack thread, an email or notes without asking for a task, do not draft one. List what could become a task and let the user choose.
+
 ## Step 1: choose the template
 
 Pick one, then follow only that reference.
@@ -58,11 +70,30 @@ Search by the main keywords, the client prefix or any Gmail thread ID, open task
 
 You need: client, the exact change or check, affected URLs, acceptance criteria, and who checks the result. Ask every missing question in one message.
 
-## Step 5: draft, then confirm
+## Step 5: draft, then get approval
 
-Show a short draft in the chat: title, template, fields, description. For a workstream, list every stage with its Team and what it waits for. Wait for the user to confirm, unless they told you to create it now.
+Show the draft in the chat, then wait (see "Approval gate").
 
-## Step 6: create
+- **New task:** title, template, project and section, assignee, every custom field value, and the full description. For a workstream, every stage with its Team and what it waits for.
+- **Update:** each changed value as before and after.
+- **Comment:** the full text.
+
+Write the description to the writing standard in [field-rules.md](references/field-rules.md), inside the template's headings. Write relative dates such as "next Friday" as an exact date with the weekday. [example.md](references/example.md) shows a complete draft.
+
+## Before you write
+
+Check each item. If one fails, fix it or go back to the user.
+
+- [ ] The user approved this exact draft.
+- [ ] You searched for an existing task, and there is no duplicate.
+- [ ] The title starts with the client prefix from config.json, starts with a verb, and has no P1 to P4 prefix.
+- [ ] Every field uses the live GIDs from step 2. Estimated time, Sprint and the due date are empty unless the user gave them.
+- [ ] The description keeps the template's headings and order, leads with the main point and is safe for the client to read.
+- [ ] Every link opens for any teammate. Nothing links to the user's email, private messages, unshared files or local paths.
+- [ ] No bracket placeholders are left.
+- [ ] The HTML follows [asana-capabilities.md](references/asana-capabilities.md).
+
+## Step 6: create or update
 
 Create the task (or parent, then stages) with the capabilities in [asana-capabilities.md](references/asana-capabilities.md). Every new task gets:
 
@@ -72,6 +103,8 @@ Create the task (or parent, then stages) with the capabilities in [asana-capabil
 - No Estimated time, Sprint or due date unless the user gave the value.
 
 Create in small batches and check for duplicates after each batch.
+
+**One summary comment.** After multi-step work on an existing task, post one comment at the end that says what was done and what happens next. Do not post one comment per step. The comment goes through the approval gate too.
 
 ## Step 7: verify and report
 
@@ -86,7 +119,8 @@ Read each task back and compare it with what you intended. Fix any mismatch befo
 
 ## Do not
 
-- Do not create anything before the draft is confirmed, unless the user told you to create it now.
+- Do not create, update or comment before the user approves that exact draft.
+- Do not link to sources only the user can open.
 - Do not create a duplicate. Search first.
 - Do not create tasks in any other project, and do not add new tasks to other team backlogs. Existing tasks keep their current projects.
 - Do not edit, complete or assign the source template tasks.
