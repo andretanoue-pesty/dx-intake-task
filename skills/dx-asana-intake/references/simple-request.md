@@ -26,7 +26,7 @@ The description is the live Simple Request template with its placeholders filled
 1. Read the live template's `html_notes` (`source_templates.simple_request` in config.json) and use it as the skeleton.
 2. Keep the four headings and every list line in the template's order, with each bold label written exactly as the template has it, such as `Exact change/check, affected URLs and scope boundaries:` and `Approved copy/design or evidence:`.
 3. Replace each `[bracketed]` placeholder with the facts. On a line that describes what to write instead of using brackets, such as `Bug/incident:`, replace that description with the facts.
-4. `Estimated time:` reads: The assignee sets the Estimated time field, including own checks and expected in-scope feedback.
+4. `Estimated time:` reads: Entered in the Estimated time field from the executor's estimate, including own checks and expected in-scope feedback.
 5. Delete the lines for variants that do not apply: `Bug/incident:` for a standard change, `Incident only:` unless it is an incident, `P1 only:` unless it is a P1 incident, `Recurring QA only:` unless it is recurring QA, and `Incident policy, when applicable:` unless it is an incident.
 6. Delete the USE section. It is instructions for people, not task content.
 
@@ -52,7 +52,7 @@ Copy of the live template as of 2026-12-08, for when the live read fails. Live A
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5).
-5. Create the task, read it back, and post the estimate request comment (SKILL.md step 6). The assignee is the person who will do the work (see [field-rules.md](field-rules.md)).
+5. Create the task, read it back, and post the estimate request comment (SKILL.md step 6). The assignee is the TPM (see [field-rules.md](field-rules.md)).
 6. Report (SKILL.md step 7).
 
 ## Existing tasks
@@ -63,6 +63,6 @@ If the work already exists as a task, do not create another. Update it and add i
 2. Add it to the DX project and Backlog section without removing its current projects. It keeps its parent, dependencies and discussion.
 3. Set the DX fields in a second call, after it is a member.
 4. Rewrite the title, and rewrite the description from the live template as above. Keep embedded images and attachments exactly as the read returned them. Keep any Gmail thread ID. Move useful history to a comment and keep the original evidence under REFERENCES.
-5. Assignee: if someone is already working on it, keep that person. If it is unassigned, assign the person who will do the work, or the fallback assignee if nobody is named. Say in the report what you chose.
+5. Assignee: if the task is unassigned or work has not started, assign the TPM (`assignee` in config.json). If someone is already working on it, keep that person, say so in the report and let the TPM decide.
 6. Leave existing due dates alone. Mention in the report if a date is past or conflicts with the plan.
 7. Do not change fields that belong to other projects.

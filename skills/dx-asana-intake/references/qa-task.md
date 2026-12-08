@@ -14,7 +14,7 @@ Do not use it for a recurring health check. That is a Simple Request, recurring 
 
 ## Fields
 
-Client and Task Type are the same as the parent. Team is QA. Priority matches the parent unless the user says otherwise. Assignee: the validator, the person who will run the QA. If no validator is named, use the fallback assignee in field-rules.md and say so in the report. Section: Backlog. Leave Estimated time, Sprint and the due date empty. The validator sets Estimated time after the estimate request comment tags them (SKILL.md step 6).
+Client and Task Type are the same as the parent. Team is QA. Priority matches the parent unless the user says otherwise. Assignee: the TPM (see field-rules.md). Section: Backlog. Leave Estimated time, Sprint and the due date empty. The TPM fills in Estimated time from the validator's estimate after the estimate request comment (SKILL.md step 6).
 
 ## Title
 
@@ -22,7 +22,7 @@ Client and Task Type are the same as the parent. Team is QA. Priority matches th
 
 ## Description
 
-The description is the live QA template (`delivery_template` QA stage in config.json) with its placeholders filled in. Follow "Filling in a template" in [field-rules.md](field-rules.md): keep the headings, every list line, each bold label as written and the order; replace only the `[bracketed]` placeholders; delete the ROUTINE CHECKS AND INCIDENTS section, which is instructions for people. Do not add lines such as a validator or estimate line; the assignee field and the estimate comment carry those.
+The description is the live QA template (`delivery_template` QA stage in config.json) with its placeholders filled in. Follow "Filling in a template" in [field-rules.md](field-rules.md): keep the headings, every list line, each bold label as written and the order; replace only the `[bracketed]` placeholders; delete the ROUTINE CHECKS AND INCIDENTS section, which is instructions for people. Do not add lines such as a validator or estimate line.
 
 Copy of the live template as of 2026-12-08, for when the live read fails. Live Asana wins if they differ.
 
@@ -58,9 +58,9 @@ Reuse the same QA task. If a defect is in scope, comment on the implementation t
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5).
-5. Create the QA task with the parent set, the DX project and Backlog section, the validator as assignee, Team QA, and the Client, Task Type and Priority options.
+5. Create the QA task with the parent set, the DX project and Backlog section, the TPM as assignee, Team QA, and the Client, Task Type and Priority options.
 6. Set dependencies from the rules above.
-7. Post the estimate request comment tagging the assignee, and read it back (SKILL.md step 6).
+7. Post the estimate request comment tagging the TPM, and read it back (SKILL.md step 6).
 8. Report (SKILL.md step 7).
 
 ## Existing tasks

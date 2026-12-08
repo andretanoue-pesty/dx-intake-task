@@ -4,13 +4,13 @@ Values come from [config.json](config.json). Use option GIDs, never display name
 
 | Field | Rule |
 |---|---|
-| Assignee | The person who will do the work: the executor of a Simple Request, the owner of each workstream stage, the coordinating owner of a workstream parent, the validator of a QA task. Find their user GID by name or email in the workspace. If the requester names nobody, or the name matches no one or several people, use `assignee` in config.json (the fallback) and say so in the report. Do not add an Owner line to the description; the template has none. |
+| Assignee | `assignee` in config.json (the TPM), always, for new tasks and every subtask, including workstream stages and QA tasks. Do not assign the executor; name them in the template line that asks for them (such as Validation, Incident only, or a stage's scope), and add no Owner line. |
 | Section | `project.backlog_section_gid`, always. |
 | Client | Take it from `clients`. If a prefix is shared or unclear, ask. See `client_rules`. Never guess. |
 | Task Type | Incident = active service disruption or risk. Bug = behavior fails the agreed expectation. Enhancement / New Request = new capability or improvement. Content Update = bounded copy or asset change. Routine Maintenance = preventive or recurring upkeep or check. |
 | Team | The team that executes the work. Copy/CRO exists, but it is not the default routing or QA owner. Dev: WordPress, ACF, forms, plugins, hosting, integrations, code. SEO/pSEO: copy, schema, internal links, Airtable, Whalesync, programmatic pages. Design: UX, visual design, images. QA: testing and verification. Account Management: client follow-up, approvals, scope. |
 | Priority | Use what the requester states. A P1 incident is Critical. If nothing is stated, ask. If the user cannot say, set Medium and mark it as proposed in the report. |
-| Estimated time | Set by the person who will do the work. Never fill it in, even if the requester gives an estimate: put a requested estimate in CHANGES instead. After creating the task, ask the assignee with the estimate request comment (SKILL.md step 6). |
+| Estimated time | Estimated by the person who will do the work and entered by the TPM. Never fill it in, even if the requester gives an estimate: put a requested estimate in CHANGES instead. After creating the task, ask the TPM with the estimate request comment (SKILL.md step 6). |
 | Sprint | Shared field. Leave empty at intake. Set it only when the requester names a sprint that exists in the field. |
 | Due date | Leave empty at intake. Put any requested deadline in CHANGES. The date is confirmed when the task moves to To Do. |
 | Followers | None by default. |

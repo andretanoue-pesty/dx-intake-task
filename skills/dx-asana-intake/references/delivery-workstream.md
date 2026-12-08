@@ -6,7 +6,7 @@ A Delivery Workstream is one parent task with the stages a coordinated delivery 
 
 Title: `[PREFIX] Launch [specific deliverable]`. Example: `[RP] Launch the assigned office map on every service area page`.
 
-Fields: Client, Task Type (the real request type, never "workstream"), Priority, Team. For Team use the team of the coordinating owner. If none is named, use Dev for website deliveries and say so in the report. Assignee: the coordinating owner (see field-rules.md). Section: Backlog.
+Fields: Client, Task Type (the real request type, never "workstream"), Priority, Team. For Team use the team of the coordinating owner. If none is named, use Dev for website deliveries and say so in the report. Assignee: the TPM (see field-rules.md). Section: Backlog.
 
 The description is the live Delivery Workstream template (`source_templates.delivery_workstream`) with its placeholders filled in. Follow "Filling in a template" in [field-rules.md](field-rules.md): keep the headings, every list line, each bold label as written and the order; replace only the `[bracketed]` placeholders; delete the USE and FULL WEBSITE BUILDS sections, which are instructions for people. The unlabeled lines in CHANGES (coordinating owner, estimates, AM ownership) stay as they are.
 
@@ -54,7 +54,7 @@ Rules for stages:
 
 - Copy the dependencies exactly as the live template has them, whatever this table says. If the template has none for a task, set none.
 - Team: use the template's Team. Override only when the user says who will do the work.
-- Every stage gets the same Client, Task Type and Priority as the parent, the Backlog section, and no estimate, due date or Sprint. Its assignee is the stage owner: the person who will do that stage (see field-rules.md). The feedback rounds get the same.
+- Every stage gets the same Client, Task Type and Priority as the parent, the Backlog section, and no estimate, due date or Sprint. Its assignee is the TPM (see field-rules.md). The feedback rounds get the same.
 - The feedback rounds are children of the new Design stage. Create them with parent set to the new Design task's GID.
 - Each stage's description is that stage's live template `html_notes`, filled in the same way: keep its headings, lines and bold labels exactly, and replace only the `[bracketed]` placeholders. Each stage has its own lines, so read each one; do not reuse the parent's.
 - Create "Obtain approval" as an approval task (`resource_subtype: approval`), as the template has it. The other stages are normal tasks.
@@ -68,12 +68,12 @@ Rules for stages:
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information, including the exact deliverable and who checks the result (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5). The draft lists every stage with its Team and what it waits for.
-5. Create the parent first in the DX project and Backlog, assigned to the coordinating owner. Note its GID. The parent gets no estimate request comment.
-6. Create the stage subtasks in batches of at most 3, in this order: scope, content, design, approval, implement, qa, launch. Each has the parent set, the DX project and Backlog section, the stage owner as assignee and its fields. After each batch, read the parent's subtasks and confirm there are no duplicates. Record each new GID against its stage key.
+5. Create the parent first in the DX project and Backlog, assigned to the TPM. Note its GID. The parent gets no estimate request comment.
+6. Create the stage subtasks in batches of at most 3, in this order: scope, content, design, approval, implement, qa, launch. Each has the parent set, the DX project and Backlog section, the TPM as assignee and its fields. After each batch, read the parent's subtasks and confirm there are no duplicates. Record each new GID against its stage key.
 7. Create the two feedback rounds with parent set to the new Design task's GID. Read the Design task's subtasks to confirm there are exactly two.
 8. Set dependencies in one update call, using the new GIDs that match the template. Then read each stage back and compare with the template.
-9. Post the estimate request comment on every stage, tagging its assignee (SKILL.md step 6), and read each comment back.
-10. Report (SKILL.md step 7). List every stage with its Team, assignee and what it waits for, say that the dependencies match the template, and link each estimate comment.
+9. Post the estimate request comment on every stage, tagging the TPM (SKILL.md step 6), and read each comment back.
+10. Report (SKILL.md step 7). List every stage with its Team and what it waits for, say that the dependencies match the template, and link each estimate comment.
 
 ## Existing tasks
 

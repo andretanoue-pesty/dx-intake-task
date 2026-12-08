@@ -1,6 +1,6 @@
 ---
 name: dx-asana-intake
-description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it from the live template with the right fields and dependencies, assigns the person doing the work and comments tagging them for an estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
+description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it from the live template with the right fields and dependencies, assigns it to the TPM and comments tagging them for the estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
 ---
 
 # DX Asana intake
@@ -97,8 +97,8 @@ Check each item. If one fails, fix it or go back to the user.
 - [ ] You searched for an existing task, and there is no duplicate.
 - [ ] The title starts with the client prefix from config.json, starts with a verb, and has no P1 to P4 prefix.
 - [ ] Every field uses the live GIDs from step 2. Estimated time is empty. Sprint and the due date are empty unless the user gave them.
-- [ ] The assignee is the person doing the work (or the fallback, flagged in the report).
-- [ ] The draft shows the estimate request comment and the assignee it tags.
+- [ ] The assignee is the TPM (`assignee` in config.json).
+- [ ] The draft shows the estimate request comment, tagging the TPM.
 - [ ] The description is the live template's `html_notes` with only the placeholders filled: same headings, same lines, same bold labels, nothing added. It is safe for the client to read.
 - [ ] Every link opens for any teammate. Nothing links to the user's email, private messages, unshared files or local paths.
 - [ ] No bracket placeholders are left.
@@ -109,7 +109,7 @@ Check each item. If one fails, fix it or go back to the user.
 Create the task (or parent, then stages) with the capabilities in [asana-capabilities.md](references/asana-capabilities.md). Every new task gets:
 
 - Project `project.gid` and the Backlog section.
-- Assignee: the person who will do the work (see the Assignee row in [field-rules.md](references/field-rules.md)).
+- Assignee: the TPM, `assignee` in config.json, on every task and subtask.
 - Client, Team, Task Type and Priority with option GIDs.
 - No Estimated time, Sprint or due date unless the user gave the Sprint or date.
 
@@ -117,11 +117,11 @@ Create in small batches and check for duplicates after each batch.
 
 **Then, for every new task, before you report, post the estimate request comment.** This is part of creating the task, not optional and not a later step:
 
-- **Who:** tag the task's assignee. Not a workstream parent: each stage owner estimates their own stage, and the parent never carries the total.
+- **Who:** tag the assignee, the TPM. The TPM gets the estimate from the person doing the work and fills in the field. Not a workstream parent: each stage is estimated on its own, and the parent never carries the total.
 - **Text:** the comment in [asana-capabilities.md](references/asana-capabilities.md), "Estimate request comment", with the mention markup for the assignee's user GID. Use it as written.
 - **If commenting fails,** say so in the report and give the user the comment text to post by hand.
 
-**Read back.** Read each task and each comment. Compare the title, assignee, section, fields and description with the approved draft; fix any mismatch. Check the description still has every heading and bold label of the template and no `[bracket]`. If the mention shows as raw tags or plain text, the assignee was not notified: say so in the report.
+**Read back.** Read each task and each comment. Compare the title, assignee, section, fields and description with the approved draft; fix any mismatch. Check the description still has every heading and bold label of the template and no `[bracket]`. If the mention shows as raw tags or plain text, the TPM was not notified: say so in the report.
 
 **One summary comment.** After multi-step work on an existing task, post one comment at the end that says what was done and what happens next. Do not post one comment per step. The comment goes through the approval gate too.
 
@@ -133,7 +133,7 @@ Report, in this order:
 2. Assignee and fields you set.
 3. The estimate comment: posted and tagging whom, with its link, or why not.
 4. Fields you left empty on purpose (Estimated time, Sprint, due date) and why.
-5. Anything you assumed (a fallback assignee, a proposed Priority, a guessed Team, a `TBC` fill-in), so the user can correct it.
+5. Anything you assumed (a proposed Priority, a guessed Team, a `TBC` fill-in), so the user can correct it.
 6. Dependencies you set, or could not set.
 
 ## Do not
@@ -143,7 +143,7 @@ Report, in this order:
 - Do not create a duplicate. Search first.
 - Do not create tasks in any other project, and do not add new tasks to other team backlogs. Existing tasks keep their current projects.
 - Do not edit, complete or assign the source template tasks.
-- Do not set Estimated time. The assignee sets it after the estimate comment. Do not set Sprint or the due date unless the user gave the value.
+- Do not set Estimated time. The TPM fills it in from the executor's estimate after the comment. Do not set Sprint or the due date unless the user gave the value.
 - Do not put Dev corrections under a QA task.
 - Do not leave bracket placeholders in a created task. Ask for the missing detail first.
 - Do not add, rename or drop template lines, labels or headings. Fill in the placeholders only.

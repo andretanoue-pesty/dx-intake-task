@@ -11,10 +11,10 @@ You describe a website request in plain language. The assistant:
 3. Asks for anything missing, in one message.
 4. Shows you a draft: title, template, assignee, fields and description. The description is the live Asana template with only its placeholders filled in, so every heading and bold label matches the template. For a change to an existing task, it shows each value before and after. For a comment, it shows the full text.
 5. Writes to Asana only after you approve that exact draft. If you change the draft, it shows it again.
-6. Posts a comment on each new task that tags the assignee and asks them to fill in Estimated time.
+6. Posts a comment on each new task that tags André (the TPM) and asks for the Estimated time.
 7. Reads the task and comment back and reports what it set and what it left empty.
 
-Each task is assigned to the person who will do the work, so name them in your request (for example "assign to Bruno"). If you don't, it falls back to André and says so in the report. It never sets Estimated time: the assignee does, after the comment tags them. It does not set Sprint or due dates unless you give those values.
+Every task is assigned to André as TPM. It never sets Estimated time: André fills it in with the estimate from the person doing the work, after the comment tags André. It does not set Sprint or due dates unless you give those values.
 
 This skill covers only the **DX Operations** board. It works alongside the general Pesty Asana tasks skill, which handles tasks in each client's own project. If your request doesn't name a board, the assistant asks which one you mean. If you have both skills installed, start DX requests with "Use the DX Asana intake skill" so the assistant doesn't mix in the other skill's fields or sections.
 
@@ -132,7 +132,7 @@ After it creates or updates tasks, the assistant reports, in order:
 2. The assignee and the fields it set.
 3. The estimate comment: who it tagged, with a link, or why it couldn't post it.
 4. The fields it left empty on purpose (Estimated time, Sprint, due date) and why.
-5. Anything it assumed, such as a fallback assignee, a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
+5. Anything it assumed, such as a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
 6. Dependencies it set, or couldn't set.
 
 ## Tips
@@ -140,7 +140,7 @@ After it creates or updates tasks, the assistant reports, in order:
 - Give the client name or prefix. If the client has no prefix in the list, the assistant asks you before naming the task.
 - For work across several clients, say so. The assistant uses the All / Multi Clients option and the `[Multi-Client]` prefix.
 - Give Priority if you know it. Otherwise the assistant proposes one and marks it in the report.
-- Name who will do the work. They become the assignee and get the estimate comment.
+- Name who will do the work. The assistant puts them in the template line that asks for them, such as Validation.
 - Paste the Gmail thread ID or the client's original email when you have it. The assistant keeps the thread ID in the task.
 - If an incident is active, alert the assignee directly as well. Creating the task doesn't start the response.
 
