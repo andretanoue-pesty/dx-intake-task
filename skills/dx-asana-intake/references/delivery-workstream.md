@@ -6,43 +6,29 @@ A Delivery Workstream is one parent task with the stages a coordinated delivery 
 
 Title: `[PREFIX] Launch [specific deliverable]`. Example: `[RP] Launch the assigned office map on every service area page`.
 
-Fields: Client, Task Type (the real request type, never "workstream"), Priority, Team. For Team use the team of the coordinating owner. If none is named, use Dev for website deliveries and say so in the report. Assignee and section as in field-rules.md.
+Fields: Client, Task Type (the real request type, never "workstream"), Priority, Team. For Team use the team of the coordinating owner. If none is named, use Dev for website deliveries and say so in the report. Assignee: the TPM (see field-rules.md). Section: Backlog.
+
+The description is the live Delivery Workstream template (`source_templates.delivery_workstream`) with its placeholders filled in. Follow "Filling in a template" in [field-rules.md](field-rules.md): keep the headings, every list line, each bold label as written and the order; replace only the `[bracketed]` placeholders; delete the USE and FULL WEBSITE BUILDS sections, which are instructions for people. The unlabeled lines in CHANGES (coordinating owner, estimates, AM ownership) stay as they are.
+
+Copy of the live template as of 2026-12-08, for when the live read fails. Live Asana wins if they differ.
 
 ```html
-<body>
-<strong>OUTCOME</strong>
-The specific website delivery and why it matters. Two sentences at most.
+<body><strong>OUTCOME</strong>
+[Specific website delivery and why it matters; maximum two sentences.]
 
 <strong>CHANGES</strong>
-<ul>
-<li><strong>Affected pages or URLs:</strong> list.</li>
-<li><strong>Included changes:</strong> scope. <strong>Exclusions:</strong> boundaries.</li>
-<li><strong>Editing source and delivery constraints:</strong> details.</li>
-<li><strong>Coordinating owner:</strong> one person who tracks the final delivery.</li>
-<li><strong>Requested deadline:</strong> the date, or None requested. This is a request, not a commitment.</li>
-</ul>
+<ul><li><strong>Affected pages/URLs:</strong> [list].</li><li><strong>Included changes:</strong> [scope]. Exclusions: [boundaries].</li><li><strong>Editing source and delivery constraints:</strong> [details].</li><li>One coordinating owner tracks the final delivery. Keep only the needed stages and reconnect their dependencies.</li><li>Each executor estimates their stage through Done When, including own checks and expected in-scope feedback. Do not enter the subtask total again on the parent.</li><li>AM owns client follow-up and required client approval; assign execution and QA to the relevant owners.</li><li><strong>Task Type:</strong> select for the actual request and set consistently on its delivery subtasks; workstream is a format, not a classification.</li></ul>
 <strong>REFERENCES</strong>
-<ul>
-<li><strong>Client brief or evidence:</strong> link.</li>
-<li><strong>Approved content or design:</strong> links.</li>
-<li><strong>CRO case or hypothesis:</strong> only if applicable.</li>
-<li><strong>Gmail thread ID:</strong> only when the request came from a client email.</li>
-</ul>
+<ul><li><strong>Client brief/evidence:</strong> [link]</li><li><strong>Approved content/design:</strong> [links]</li><li><strong>CRO case/hypothesis, only if applicable:</strong> [link]</li></ul>
 <strong>DONE WHEN</strong>
-<ul>
-<li>Observable acceptance criteria.</li>
-<li>Required approvals and pre-release QA are recorded.</li>
-<li>The delivery is live and the production verifier has verified it, with evidence.</li>
-<li>The parent stays open until the complete outcome is verified.</li>
-</ul>
-</body>
+<ul><li>[Observable acceptance criteria].</li><li>Required approvals and pre-release QA are recorded.</li><li>The delivery is live and verified by [production verifier], with evidence.</li><li>The parent stays open until the complete outcome is verified.</li></ul></body>
 ```
 
 Each executor estimates their own stage. Never put the sum of the stages on the parent. Native time rollups already include subtasks.
 
 ## Stages
 
-Default: create the parent and every stage in the template, including both client feedback rounds under Design, with the template's dependencies. Do not drop a stage on your own judgment. If a stage looks unnecessary, say so in the draft and let the user decide. If the user drops one, reconnect around it: each task that waited on the dropped stage now waits on whatever that stage waited on.
+Create the stages the request needs, with the template's dependencies. The template says to keep only the needed stages and reconnect the rest. Show the full stage list in the draft, mark each stage you leave out with its reason, and let the user confirm. If a stage is dropped, reconnect around it: each task that waited on the dropped stage now waits on whatever that stage waited on. Account Management owns client follow-up and required client approval. Confirm the final delivery owner and date separately from each stage's owner and date.
 
 Read the live template before creating. The stage list in config.json is a dated copy.
 
@@ -68,9 +54,10 @@ Rules for stages:
 
 - Copy the dependencies exactly as the live template has them, whatever this table says. If the template has none for a task, set none.
 - Team: use the template's Team. Override only when the user says who will do the work.
-- Every stage gets the same Client, Task Type and Priority as the parent, the configured assignee, the Backlog section, and no estimate, due date or DX Sprint. The feedback rounds get the same.
+- Every stage gets the same Client, Task Type and Priority as the parent, the Backlog section, and no estimate, due date or Sprint. Its assignee is the TPM (see field-rules.md). The feedback rounds get the same.
 - The feedback rounds are children of the new Design stage. Create them with parent set to the new Design task's GID.
-- Replace placeholders in each stage's wording and delete lines that do not apply. Leave "executor confirms" lines as they are.
+- Each stage's description is that stage's live template `html_notes`, filled in the same way: keep its headings, lines and bold labels exactly, and replace only the `[bracketed]` placeholders. Each stage has its own lines, so read each one; do not reuse the parent's.
+- Create "Obtain approval" as an approval task (`resource_subtype: approval`), as the template has it. The other stages are normal tasks.
 - When Dev and pSEO have separate deliverables, create "Implement [deliverable] (Dev)" and "Implement [deliverable] (pSEO)", both waiting on approval, and make QA wait for both. Say in each handoff which one the other waits for. Mention the split in the draft.
 - The QA stage is created here, so do not create another. Fill it in following [qa-task.md](qa-task.md).
 - Dev corrections never go inside the QA task. In-scope failures reopen the implementation stage.
@@ -81,11 +68,12 @@ Rules for stages:
 2. Pre-flight check and search for an existing task (SKILL.md steps 2 and 3).
 3. Collect missing information, including the exact deliverable and who checks the result (SKILL.md step 4).
 4. Draft and confirm (SKILL.md step 5). The draft lists every stage with its Team and what it waits for.
-5. Create the parent first in the DX project and Backlog, assigned to the configured assignee. Note its GID.
-6. Create the stage subtasks in batches of at most 3, in this order: scope, content, design, approval, implement, qa, launch. Each has the parent set, the DX project and Backlog section, the assignee and its fields. After each batch, read the parent's subtasks and confirm there are no duplicates. Record each new GID against its stage key.
+5. Create the parent first in the DX project and Backlog, assigned to the TPM. Note its GID. Add it to the Dev Team Backlog with its Dev fields (SKILL.md step 6). The parent gets no estimate request comment.
+6. Create the stage subtasks in batches of at most 3, in this order: scope, content, design, approval, implement, qa, launch. Each has the parent set, the DX project and Backlog section, the TPM as assignee and its fields. Add each stage to the Dev Team Backlog with its Dev fields (SKILL.md step 6). After each batch, read the parent's subtasks and confirm there are no duplicates. Record each new GID against its stage key.
 7. Create the two feedback rounds with parent set to the new Design task's GID. Read the Design task's subtasks to confirm there are exactly two.
 8. Set dependencies in one update call, using the new GIDs that match the template. Then read each stage back and compare with the template.
-9. Verify and report (SKILL.md step 7). List every stage with its Team and what it waits for, and say that the dependencies match the template.
+9. Post the estimate request comment on every stage, tagging the TPM (SKILL.md step 6), and read each comment back.
+10. Report (SKILL.md step 7). List every stage with its Team and what it waits for, say that the dependencies match the template, and link each estimate comment.
 
 ## Existing tasks
 
