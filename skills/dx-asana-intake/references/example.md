@@ -4,14 +4,21 @@ A complete Simple Request draft, incident variant (P2, so the `P1 only:` line is
 
 ## The draft as shown to the user for approval
 
+- **DX scope:** in scope. A broken form on the client's website is DX work.
 - **Title:** `[EX] Fix quote form leads not reaching the office from two location pages`
 - **Template:** Simple Request, incident variant. Leads are being lost now, and one Dev owner can fix and check it.
-- **Projects and sections:** DX Operations › Backlog, and Dev Team Backlog › 📥 Backlog.
+- **Projects and sections:** defaults: DX Operations › Backlog, and Dev Team Backlog › 📥 Backlog. Extra: none yet (see the question below).
 - **Assignee:** the TPM (`assignee` in config.json). Sam Rivera, the developer, is named in the Validation and Incident only lines.
 - **Fields:** Client: Example Pest Co. Team: Dev. Task Type: Incident. Priority: High (proposed, because leads are lost but phone leads still work; please confirm).
 - **Dev fields:** TPM: the TPM. Original Request Date: Wednesday, March 11, 2026 (the client's email). Pesty Site: the client's production site. Incident Severity: P2 – High. QA Reported By: Client.
 - **Left empty on purpose:** Estimated time, because the TPM enters Sam's estimate. Sprint and due date, because none were given. Phase and Website Launch Date, because this is not a build.
 - **Estimate request comment, posted right after creating:** `@TPM, please review this task and fill in the Estimated time field with your estimate, including implementation, your own checks and expected feedback within scope. Let us know if any part of the scope needs clarification. Thanks!`
+
+Ends with:
+
+> Should this task also go in any other project? Suggestions: [EX] Example Pest Co › DX (the client's project). I found no other related project.
+>
+> Please review the draft above. Should I create it in Asana as shown, or change anything?
 
 ## Description (`html_notes` source)
 

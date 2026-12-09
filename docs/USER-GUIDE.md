@@ -6,14 +6,16 @@ This guide explains how to install the `dx-asana-intake` skill and use it to cre
 
 You describe a website request in plain language. The assistant:
 
-1. Picks the right template: Simple Request, Delivery Workstream, or release QA task.
-2. Checks Asana for an existing task, so nothing gets duplicated.
-3. Asks for anything missing, in one message.
-4. Shows you a draft: title, template, assignee, fields and description. The description is the live Asana template with only its placeholders filled in, so every heading and bold label matches the template. For a change to an existing task, it shows each value before and after. For a comment, it shows the full text.
-5. Writes to Asana only after you approve that exact draft. If you change the draft, it shows it again.
-6. Adds each task to the Dev Team Backlog (📥 Backlog) and fills its Dev fields: TPM, Original Request Date, Pesty Site, and for bugs and incidents, Incident Severity and QA Reported By.
-7. Posts a comment on each new task that tags André (the TPM) and asks for the Estimated time.
-8. Reads the task and comment back and reports what it set and what it left empty.
+1. Checks the request is DX scope (website maintenance and improvements). If part or all of it isn't, it tells you which part and why, suggests where that part could go, and waits for you to decide.
+2. Picks the right template: Simple Request, Delivery Workstream, or release QA task.
+3. Checks Asana for an existing task, so nothing gets duplicated.
+4. Asks for anything missing, in one message.
+5. Shows you a draft: title, template, projects, assignee, fields and description. The description is the live Asana template with only its placeholders filled in, so every heading and bold label matches the template. For a change to an existing task, it shows each value before and after. For a comment, it shows the full text.
+6. Asks whether the task should go in any project besides the defaults (DX Operations and Dev Team Backlog), with suggestions such as the client's own project and its DX section.
+7. Asks for your final review. It writes nothing to Asana until you say yes to that exact draft, every time, even if you told it earlier to go ahead. If you change anything, it shows the draft again.
+8. Creates the task in DX Operations › Backlog and Dev Team Backlog › 📥 Backlog, plus any extra projects you confirmed, and fills the Dev fields: TPM, Original Request Date, Pesty Site, and for bugs and incidents, Incident Severity and QA Reported By.
+9. Posts a comment on each new task that tags André (the TPM) and asks for the Estimated time.
+10. Reads the task and comment back and reports what it set and what it left empty.
 
 Every task is assigned to André as TPM. It never sets Estimated time: André fills it in with the estimate from the person doing the work, after the comment tags André. It does not set Sprint or due dates unless you give those values.
 
@@ -130,11 +132,12 @@ A yes means Delivery Workstream.
 After it creates or updates tasks, the assistant reports, in order:
 
 1. The task links and the template used, with one sentence on why.
-2. The projects (DX and Dev Team Backlog), the assignee and the fields it set.
+2. The projects (DX, Dev Team Backlog and any extras), the assignee and the fields it set.
 3. The estimate comment: who it tagged, with a link, or why it couldn't post it.
 4. The fields it left empty on purpose (Estimated time, Sprint, due date) and why.
 5. Anything it assumed, such as a proposed Priority, a guessed Team or a missing client prefix. Correct these if they're wrong.
 6. Dependencies it set, or couldn't set.
+7. Any part of your request it flagged as outside DX scope, and where it suggested that part go.
 
 ## Tips
 

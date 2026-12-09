@@ -1,19 +1,24 @@
 ---
 name: dx-asana-intake
-description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, then drafts, gets approval, creates it from the live template with the right fields and dependencies, assigns it to the TPM, adds it to the Dev Team Backlog with its Dev fields, and comments tagging the TPM for the estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
+description: Create or update tasks in the DX Operations project in Asana (DX Operations - Website Maintenance & Improvements). Routes a request to a Simple Request (including bug, incident and recurring QA variants), a Delivery Workstream with its stages, or a release QA task, flags work that is partly or fully outside DX scope, then drafts, asks which extra projects to add (with suggestions), gets a final review, and creates it from the live template in DX Operations and the Dev Team Backlog with the right fields, assigned to the TPM, with a comment tagging the TPM for the estimate. Use only when the request is for the DX Operations board, such as "add this to DX Operations" or "log a DX request". For tasks in a client's own Asana project, or other Asana work, use the general Pesty Asana tasks skill instead.
 ---
 
 # DX Asana intake
 
-Create or update one task (or one parent with its stages) in the DX Operations project in Asana, and add it to the Dev Team Backlog with its Dev fields. Works with any AI assistant: it uses capability names rather than one vendor's tool names, supports an Asana connector or the Asana REST API, and falls back to a draft for manual entry when the assistant has no Asana access.
+Create or update one task (or one parent with its stages) for DX intake work. Every task goes in the DX Operations project and the Dev Team Backlog with its Dev fields, plus any extra projects the user confirms. Works with any AI assistant: it uses capability names rather than one vendor's tool names, supports an Asana connector or the Asana REST API, and falls back to a draft for manual entry when the assistant has no Asana access.
 
 ## Scope
 
-This skill is an addition to the general Pesty Asana tasks skill, not a replacement. It covers only the DX Operations project (`project.gid` in config.json).
+This skill is an addition to the general Pesty Asana tasks skill, not a replacement. It covers only DX intake tasks: website maintenance and improvement work that belongs on the DX Operations board (`project.gid` in config.json).
 
 - **Use this skill** when the user names the DX Operations project or board, or asks for a DX request, workstream or QA task.
-- **Do not use it** for tasks that belong only to a client's own Asana project (including the DX section inside a client project), only to the Dev Team Backlog, or to other boards. Hand those to the general Pesty Asana tasks skill if it is installed, or tell the user this skill only covers DX Operations.
+- **Do not use it** for work that is not DX intake, such as tasks that belong only to a client's own project, only to the Dev Team Backlog, or to other boards. Flag them (see the scope check below) and hand them to the general Pesty Asana tasks skill if it is installed.
 - **If it is unclear**, for example "file an incident" with no board named, ask: "Should this go on the DX Operations board, or in the client's own project?"
+- **DX scope check, on every request.** Before drafting, sort the work into one of three cases and tell the user which one it is:
+  - **In DX scope:** carry on.
+  - **Partly in DX scope:** say which parts are DX and which are not, and why. Propose drafting only the DX part, and say where the rest could go (the client's own project, another team, or the general Pesty Asana tasks skill). Wait for the user to choose before drafting.
+  - **Not in DX scope:** say so and why, and do not draft a DX task. Suggest where it could go. Draft it here only if the user confirms it should be a DX task anyway, and note that in the report.
+  - `dx_scope` in config.json lists what is in and out. If you are unsure, flag it as unclear and ask; do not decide silently.
 - **One skill per task.** Once a task is for DX Operations, follow only this skill for it, even if another Asana skill is installed. Do not mix in another skill's fields (such as incident fields), sections, projects, description format or comment rules.
 
 ## Before you start
@@ -23,15 +28,16 @@ This skill is an addition to the general Pesty Asana tasks skill, not a replacem
 3. Read [Asana capabilities](references/asana-capabilities.md). Use an Asana connector if you have one, otherwise the Asana REST API with the person's own access. If you have neither, work in draft-only mode as that file describes, and never claim a task was created.
 4. Load only the template reference you need (step 1 below).
 
-## Approval gate
+## Approval gate: final review
 
-Nothing is written to Asana until the user has approved that exact change. This covers:
+Nothing is written to Asana until the user has done a final review and approved that exact change. Always ask for it, every time, even if the user said "just create it", "go ahead" or "no need to check" earlier. This covers:
 
 - **Creating** a task or subtask.
 - **Updating** a task: title, description, custom fields, assignee, due date, section, projects, dependencies, followers or completion.
-- **Commenting.**
+- **Commenting**, including the estimate request comment.
+- **Adding a task to a project**, including the Dev Team Backlog and any extra project.
 
-Approval covers only the draft it was given for. If the user changes the draft, show it again and wait again. If the user said "create it now" before seeing a draft, that counts for that request only, not for later changes.
+The final review shows the complete draft (step 5) and ends with one question: "Please review the draft above. Should I create it in Asana as shown, or change anything?" Only a clear yes to that question counts. Approval covers only the draft it was given for. If the user changes anything, show the updated draft and ask for the final review again. If the user approved something earlier in the conversation, ask again for each new draft.
 
 **Shared material without a request.** If the user shares a Slack thread, an email or notes without asking for a task, do not draft one. List what could become a task and let the user choose.
 
@@ -80,11 +86,24 @@ Search by the main keywords, the client prefix or any Gmail thread ID, open task
 
 You need: client, the exact change or check, affected URLs, acceptance criteria, and who checks the result. Ask every missing question in one message.
 
-## Step 5: draft, then get approval
+## Step 5: draft, projects, final review
 
-Show the draft in the chat, then wait (see "Approval gate").
+Show the draft in the chat. Then ask about extra projects, then ask for the final review (see "Approval gate"). You can ask both in the same message, the projects question first.
 
-- **New task:** title, template, projects and sections (DX Backlog and Dev Team Backlog › 📥 Backlog), assignee, every custom field value including the Dev fields, and the full description. For a workstream, every stage with its Team and what it waits for. Include the estimate request comment (step 6) and who it tags, so one approval covers both.
+**Projects.** Every new task goes in these default projects:
+
+- DX Operations › Backlog (`project`).
+- Dev Team Backlog › 📥 Backlog (`dev_backlog`).
+
+Then ask: "Should this task also go in any other project?" and give suggestions you checked live, each with the section you would use:
+
+- The client's own project: search projects for the client prefix (for example `[GS]`) and keep only names that start with exactly that prefix (a search for `[GS]` also returns `[GSH]` projects; drop them). Suggest first the one named `[PREFIX] <client name>`, with its section named `DX` if it has one. List the other matches as options, such as a `QA status and recurring checks` project for recurring QA. Never suggest a website build project unless the task is for that build.
+- Projects that the parent, a related task or the existing task is already in.
+- Any project the user or the source (email, Slack thread) mentions.
+
+If you find no suggestion, say so. Add only the projects the user confirms; the defaults stay. Do not add extra projects to subtasks unless the user asks.
+
+- **New task:** the DX scope result, title, template, projects and sections (the defaults plus the extra projects the user picked, or "none"), assignee, every custom field value including the Dev fields, and the full description. For a workstream, every stage with its Team and what it waits for. Include the estimate request comment (step 6) and who it tags, so one approval covers both.
 - **Update:** each changed value as before and after.
 - **Comment:** the full text.
 
@@ -94,7 +113,9 @@ Build the description from the template's live `html_notes`, as "Filling in a te
 
 Check each item. If one fails, fix it or go back to the user.
 
-- [ ] The user approved this exact draft.
+- [ ] The DX scope result was shared with the user, and any part outside DX scope was flagged.
+- [ ] The user answered the extra projects question.
+- [ ] The user approved this exact draft in the final review.
 - [ ] You searched for an existing task, and there is no duplicate.
 - [ ] The title starts with the client prefix from config.json, starts with a verb, and has no P1 to P4 prefix.
 - [ ] Every field uses the live GIDs from step 2. Estimated time is empty. Sprint and the due date are empty unless the user gave them.
@@ -122,13 +143,15 @@ Create in small batches and check for duplicates after each batch.
 1. Add the project `dev_backlog.gid` with the section `dev_backlog.backlog_section.gid`. Keep the DX membership.
 2. Set the Dev fields from `dev_backlog.fields`: TPM, Original Request Date, Pesty Site, and for Incidents and Bugs, Incident Severity and QA Reported By. Client, Team, Task Type and Priority are shared and already set.
 
+**Then add the extra projects** the user confirmed, each with its section, keeping the other memberships. Set no fields there; fields that project shares with DX carry over.
+
 **Then, for every new task, before you report, post the estimate request comment.** This is part of creating the task, not optional and not a later step:
 
 - **Who:** tag the assignee, the TPM. The TPM gets the estimate from the person doing the work and fills in the field. Not a workstream parent: each stage is estimated on its own, and the parent never carries the total.
 - **Text:** the comment in [asana-capabilities.md](references/asana-capabilities.md), "Estimate request comment", with the mention markup for the assignee's user GID. Use it as written.
 - **If commenting fails,** say so in the report and give the user the comment text to post by hand.
 
-**Read back.** Read each task and each comment. Compare the title, assignee, both project memberships and sections, all fields (DX and Dev) and description with the approved draft; fix any mismatch. Check the description still has every heading and bold label of the template and no `[bracket]`. If the mention shows as raw tags or plain text, the TPM was not notified: say so in the report.
+**Read back.** Read each task and each comment. Compare the title, assignee, every project membership and section (defaults and extras), all fields (DX and Dev) and description with the approved draft; fix any mismatch. Check the description still has every heading and bold label of the template and no `[bracket]`. If the mention shows as raw tags or plain text, the TPM was not notified: say so in the report.
 
 **One summary comment.** After multi-step work on an existing task, post one comment at the end that says what was done and what happens next. Do not post one comment per step. The comment goes through the approval gate too.
 
@@ -137,18 +160,20 @@ Create in small batches and check for duplicates after each batch.
 Report, in this order:
 
 1. Task links and the template used, with one sentence on why.
-2. Projects and sections (DX and Dev Team Backlog), assignee, and the fields you set, Dev fields included.
+2. Projects and sections (DX, Dev Team Backlog and any extra project), assignee, and the fields you set, Dev fields included.
 3. The estimate comment: posted and tagging whom, with its link, or why not.
 4. Fields you left empty on purpose (Estimated time, Sprint, due date) and why.
 5. Anything you assumed (a proposed Priority, the Pesty Site match, an Original Request Date of today because the request date was unknown, a guessed Team, a `TBC` fill-in), so the user can correct it.
 6. Dependencies you set, or could not set.
+7. Any part of the request flagged as outside DX scope, and where you suggested it go.
 
 ## Do not
 
-- Do not create, update or comment before the user approves that exact draft.
+- Do not create, update, comment or add to a project before the user approves that exact draft in the final review.
+- Do not draft work outside DX scope as a DX task without flagging it and getting the user's confirmation.
 - Do not link to sources only the user can open.
 - Do not create a duplicate. Search first.
-- Do not create tasks in any project other than DX Operations, and add them to no project other than the Dev Team Backlog. Existing tasks keep their current projects.
+- Do not create tasks in any project other than DX Operations. Add them only to the Dev Team Backlog and the extra projects the user confirmed. Existing tasks keep their current projects.
 - Do not edit, complete or assign the source template tasks.
 - Do not set Estimated time. The TPM fills it in from the executor's estimate after the comment. Do not set Sprint or the due date unless the user gave the value.
 - Do not put Dev corrections under a QA task.

@@ -14,7 +14,8 @@ The skill describes actions by capability, so any AI assistant can follow it. Us
 | Create tasks | Up to 3 per call, with project, section, assignee, parent, HTML notes and custom fields | create_tasks | `POST /tasks`, or `POST /tasks/{parent_gid}/subtasks` for a subtask (one task per request) |
 | Update tasks | Change name, notes, fields, assignee or parent | update_tasks | `PUT /tasks/{task_gid}` (not PATCH, which returns a misleading 404) |
 | Set dependencies | Make a task wait on others | update_tasks (add_dependencies) | `POST /tasks/{task_gid}/addDependencies` |
-| Add to project | Add an existing task to a project and section without removing its other projects | add_projects | `POST /tasks/{task_gid}/addProject` |
+| Find a project | Look up projects by name, to suggest extra projects such as the client's own project | search_objects (resource_type project) | `GET /workspaces/{workspace_gid}/typeahead?resource_type=project&query=...` |
+| Add to project | Add an existing task to a project and section without removing its other projects | update_tasks (add_projects) | `POST /tasks/{task_gid}/addProject` |
 | Move to a section | Put a task in the right section of a project it is already in | update_tasks or add_projects | `POST /sections/{section_gid}/addTask` |
 | Comment | Add a comment | add_comment | `POST /tasks/{task_gid}/stories` |
 | Find a user | Look up a person's user GID by name or email, to tag them | search_objects (resource_type user) or get_users | `GET /workspaces/{workspace_gid}/typeahead?resource_type=user&query=...` |

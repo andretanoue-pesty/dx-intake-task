@@ -2,6 +2,31 @@
   "_about": "DX Operations Asana IDs and routing data. The skill looks up custom field and option IDs live, by name, at the start of each session (see live_lookup). The GIDs below are a fallback and a reference for the maintainer. To point the skill at another Asana project, copy this file and replace the values, keeping the same keys.",
   "verified": "2026-12-03",
   "workspace_gid": "1111178867240151",
+  "dx_scope": {
+    "summary": "DX intake covers website maintenance and improvement work for client and internal websites: work done on the website itself, by Dev, SEO/pSEO, Design, Copy/CRO or QA, with Account Management for client approval.",
+    "in_scope": [
+      "Website bugs and incidents: broken pages, forms, integrations, plugins, hosting, speed, errors",
+      "Website content and copy updates, images and page changes",
+      "New pages, sections, templates and features on an existing site",
+      "pSEO and on-site SEO: programmatic pages, Airtable/Whalesync content, schema, internal links, meta data",
+      "On-site tracking and forms: call tracking numbers on the site, tags, form destinations",
+      "Website design and UX work",
+      "Release QA and recurring website health checks"
+    ],
+    "out_of_scope": [
+      "Off-site SEO: link building, Google Business Profile, citations, reviews management",
+      "Paid ads, social media and email marketing campaigns",
+      "CRM, phone system or tools outside the website (unless the change is on the site)",
+      "Reporting, dashboards and analytics analysis",
+      "Client meetings, billing, contracts and account admin",
+      "A new website, or a major build phase of one: use the Website Build Project Template (build_template)"
+    ],
+    "partial_examples": [
+      "Fix the contact form and set up the client's new CRM pipeline: the form fix is DX; the CRM setup is not",
+      "Update the service area pages and the Google Business Profile: the page update is DX; GBP is not"
+    ],
+    "rule": "Flag partial or out-of-scope requests to the user before drafting (SKILL.md, Scope). When unsure, ask."
+  },
   "project": {
     "name": "DX Operations - Website Maintenance & Improvements",
     "gid": "1219828023221466",
@@ -66,6 +91,11 @@
       }
     },
     "live_lookup": "Read this project with get_project (include_sections, custom_field_settings with enum options) in the same pre-flight as DX. Match the section and each field and option by exact name, as for DX."
+  },
+  "extra_projects": {
+    "rule": "Default projects are project (DX Operations) and dev_backlog. Before the final review, ask the user whether the task needs any other project, and suggest the ones found live.",
+    "client_project": "Search projects for the client's prefix in brackets and keep only exact prefix matches ([GS] must not match [GSH]). Suggest first the project named [PREFIX] <client name>, for example [GS] Green Shield Pest Pros, with its section named DX if it has one. List other exact matches (such as [GS] QA status and recurring checks) as options. Do not suggest a website build project unless the task is for that build.",
+    "fields": "Set no fields in extra projects. Shared fields carry over."
   },
   "assignee": {
     "name": "Andre Tanoue",
